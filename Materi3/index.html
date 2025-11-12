@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 3: Video & Audio Generation dengan AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'bounce-in': 'bounceIn 0.8s ease-out',
+                        'slide-in-left': 'slideInLeft 0.6s ease-out',
+                        'slide-in-right': 'slideInRight 0.6s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-purple-900 to-violet-900 min-h-screen font-inter text-white overflow-hidden">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-40 left-1/2 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">3</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                            Video & Audio Generation
+                        </h1>
+                        <p class="text-sm text-gray-400">AI-Powered Content Creation</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-400">
+                        <span id="slideCounter">1 / 16</span>
+                    </div>
+                    <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300 ease-out" style="width: 6.25%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 h-screen relative flex items-center justify-center">
+        <!-- Slide 1: Title -->
+        <div id="slide1" class="slide active max-w-6xl mx-auto px-6 text-center">
+            <div class="animate-fade-in">
+                <div class="mb-8">
+                    <div class="inline-flex items-center px-4 py-2 bg-purple-500/20 rounded-full border border-purple-500/30 mb-6">
+                        <span class="text-purple-300 text-sm font-medium">🎬 Materi 3</span>
+                    </div>
+                </div>
+                <h1 class="text-6xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent animate-slide-up">
+                    Video & Audio Generation
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto animate-slide-up" style="animation-delay: 0.2s;">
+                    Menguasai teknologi AI untuk menciptakan konten video dan audio yang menakjubkan
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 animate-bounce-in" style="animation-delay: 0.4s;">
+                    <div class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg">
+                        <span class="font-semibold">🎥 Video AI</span>
+                    </div>
+                    <div class="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg">
+                        <span class="font-semibold">🎵 Audio AI</span>
+                    </div>
+                    <div class="px-6 py-3 bg-gradient-to-r from-pink-600 to-red-600 rounded-lg">
+                        <span class="font-semibold">🎬 Production</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Definisi Video & Audio AI -->
+        <div id="slide2" class="slide max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-slide-in-left">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        Apa itu Video & Audio AI?
+                    </h2>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        Teknologi AI yang memungkinkan pembuatan konten video dan audio berkualitas tinggi dari teks, gambar, atau input sederhana lainnya.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                                <span class="text-white text-sm">🎬</span>
+                            </div>
+                            <span class="text-gray-300">Text-to-Video Generation</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center">
+                                <span class="text-white text-sm">🎵</span>
+                            </div>
+                            <span class="text-gray-300">AI Voice & Music Creation</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                <span class="text-white text-sm">✨</span>
+                            </div>
+                            <span class="text-gray-300">Automated Post-Production</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-slide-in-right">
+                    <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl p-8 border border-purple-500/30">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <span class="text-3xl">🎭</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Revolusi Konten</h3>
+                            <p class="text-gray-300">Dari ide menjadi video dalam hitungan menit</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-purple-400">90%</div>
+                                <div class="text-sm text-gray-400">Lebih Cepat</div>
+                            </div>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-pink-400">75%</div>
+                                <div class="text-sm text-gray-400">Lebih Murah</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Manfaat Video & Audio AI -->
+        <div id="slide3" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Manfaat Video & Audio AI
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Transformasi cara kita membuat dan mengonsumsi konten multimedia
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30 animate-slide-up">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">⚡</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Efisiensi Produksi</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Buat video berkualitas profesional dalam hitungan menit, bukan hari atau minggu
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30 animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-red-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">💰</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Hemat Biaya</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Eliminasi kebutuhan studio, aktor, dan equipment mahal untuk produksi konten
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30 animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-green-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🎨</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Kreativitas Tanpa Batas</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Wujudkan ide kreatif yang sebelumnya tidak mungkin atau terlalu mahal
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-green-500/20 to-yellow-500/20 rounded-2xl p-6 border border-green-500/30 animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-yellow-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🌍</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Aksesibilitas Global</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Buat konten dalam berbagai bahasa dan gaya tanpa batasan geografis
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl p-6 border border-yellow-500/30 animate-slide-up" style="animation-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">📈</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Skalabilitas</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Produksi konten dalam volume besar dengan konsistensi kualitas tinggi
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30 animate-slide-up" style="animation-delay: 0.5s;">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🔄</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Iterasi Cepat</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Eksperimen dan revisi konten dengan mudah untuk hasil optimal
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Platform Video AI Populer -->
+        <div id="slide4" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Platform Video AI Populer
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Tools terdepan untuk generasi video dengan AI
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">R</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Runway ML</h3>
+                            <p class="text-sm text-gray-400">Gen-3 Alpha</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">Platform AI video terdepan dengan kualitas cinematic dan kontrol yang presisi</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-purple-500/30 rounded text-xs">Text-to-Video</span>
+                        <span class="px-2 py-1 bg-blue-500/30 rounded text-xs">Image-to-Video</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-lg flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">P</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Pika Labs</h3>
+                            <p class="text-sm text-gray-400">Pika 1.0</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">AI video generator dengan fokus pada kemudahan penggunaan dan hasil berkualitas</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-pink-500/30 rounded text-xs">Easy to Use</span>
+                        <span class="px-2 py-1 bg-red-500/30 rounded text-xs">Fast Generation</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-green-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🎓</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Education & E-Learning</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Online course content</li>
+                        <li>• Educational animations</li>
+                        <li>• Language learning</li>
+                        <li>• Interactive tutorials</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-green-500/20 to-yellow-500/20 rounded-2xl p-6 border border-green-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-yellow-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🎬</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Entertainment</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Music videos</li>
+                        <li>• Short films</li>
+                        <li>• Game trailers</li>
+                        <li>• Animation projects</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl p-6 border border-yellow-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">📢</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Marketing & Advertising</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Product commercials</li>
+                        <li>• Brand storytelling</li>
+                        <li>• Explainer videos</li>
+                        <li>• Audio advertisements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Best Practices -->
+        <div id="slide12" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Best Practices
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Panduan untuk menghasilkan konten video dan audio berkualitas tinggi
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">✅</span> Do's
+                        </h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-2">•</span>
+                                <span>Gunakan deskripsi yang spesifik dan detail</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-2">•</span>
+                                <span>Test multiple variations untuk hasil optimal</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-2">•</span>
+                                <span>Pertimbangkan aspect ratio dan platform target</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-2">•</span>
+                                <span>Gunakan reference images untuk konsistensi</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-2">•</span>
+                                <span>Plan your content structure sebelum generate</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-red-500/20 to-pink-500/20 rounded-2xl p-6 border border-red-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">❌</span> Don'ts
+                        </h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-2">•</span>
+                                <span>Jangan gunakan prompt yang terlalu vague</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-2">•</span>
+                                <span>Hindari copyright material tanpa izin</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-2">•</span>
+                                <span>Jangan abaikan kualitas audio dalam video</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-2">•</span>
+                                <span>Hindari over-generation tanpa planning</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-2">•</span>
+                                <span>Jangan lupakan target audience preferences</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Quick Wins -->
+        <div id="slide13" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Quick Wins
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Strategi cepat untuk hasil maksimal dengan effort minimal
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">⚡</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Template Library</h3>
+                    <p class="text-gray-300 text-sm">
+                        Buat koleksi prompt template untuk berbagai jenis konten yang sering digunakan
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🔄</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Batch Processing</h3>
+                    <p class="text-gray-300 text-sm">
+                        Generate multiple variations sekaligus untuk memilih hasil terbaik
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🎯</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Platform Optimization</h3>
+                    <p class="text-gray-300 text-sm">
+                        Sesuaikan format dan durasi dengan requirement platform target
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Summary -->
+        <div id="slide14" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Ringkasan Materi
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30">
+                        <div class="text-3xl mb-3">🎬</div>
+                        <h3 class="font-bold text-white mb-2">Video AI Platforms</h3>
+                        <p class="text-gray-300 text-sm">Runway, Pika, Luma, SVD, VEO</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30">
+                        <div class="text-3xl mb-3">🎵</div>
+                        <h3 class="font-bold text-white mb-2">Audio AI Tools</h3>
+                        <p class="text-gray-300 text-sm">ElevenLabs, Suno, Udio, Mubert</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30">
+                        <div class="text-3xl mb-3">🎯</div>
+                        <h3 class="font-bold text-white mb-2">CINEMA Framework</h3>
+                        <p class="text-gray-300 text-sm">Context, Intent, Narrative, Emotion, Medium, Audience</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-500/20 to-yellow-500/20 rounded-2xl p-6 border border-green-500/30">
+                        <div class="text-3xl mb-3">⚡</div>
+                        <h3 class="font-bold text-white mb-2">Advanced Techniques</h3>
+                        <p class="text-gray-300 text-sm">Camera control, lighting, consistency</p>
+                    </div>
+                </div>
+                <p class="text-xl text-gray-300 mb-8 max-w-4xl mx-auto">
+                    Anda telah mempelajari dasar-dasar dan teknik advanced untuk video & audio generation dengan AI. 
+                    Saatnya praktik langsung dengan worksheet!
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 15: Worksheet Introduction -->
+        <div id="slide15" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center">
+                <div class="mb-8">
+                    <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full border border-purple-500/30 mb-6">
+                        <span class="text-white text-lg font-medium">📝 Saatnya Praktik!</span>
+                    </div>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Worksheet: Video & Audio Generation
+                </h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    Praktik langsung dengan 8 latihan komprehensif untuk menguasai video dan audio AI
+                </p>
+                <div class="bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-2xl p-8 border border-purple-500/30 mb-8">
+                    <div class="grid md:grid-cols-2 gap-6 text-left">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-3">🎯 Yang Akan Anda Pelajari:</h3>
+                            <ul class="space-y-2 text-gray-300">
+                                <li>• Platform mastery (Runway, Pika, ElevenLabs)</li>
+                                <li>• Consistent character creation</li>
+                                <li>• Advanced video prompting</li>
+                                <li>• Audio-visual integration</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-3">⏱️ Estimasi Waktu:</h3>
+                            <ul class="space-y-2 text-gray-300">
+                                <li>• Platform Mastery: 45 menit</li>
+                                <li>• Character Creation: 30 menit</li>
+                                <li>• Advanced Techniques: 60 menit</li>
+                                <li>• Real-world Project: 90 menit</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <a href="../Worksheets/03_Video_Audio_Generation_Worksheet.md" 
+                   class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-xl text-white font-semibold text-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-purple-500/25">
+                    <span class="mr-2">🚀</span>
+                    Mulai Worksheet
+                </a>
+            </div>
+        </div>
+
+        <!-- Slide 16: Final Slide -->
+        <div id="slide16" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center">
+                <div class="animate-bounce-in">
+                    <div class="text-6xl mb-6">🎉</div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+                        Selamat!
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                        Anda telah menyelesaikan Materi 3: Video & Audio Generation dengan AI
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30">
+                            <div class="text-2xl mb-3">🎬</div>
+                            <h3 class="font-bold text-white mb-2">Video Mastery</h3>
+                            <p class="text-gray-300 text-sm">Platform dan teknik video AI</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30">
+                            <div class="text-2xl mb-3">🎵</div>
+                            <h3 class="font-bold text-white mb-2">Audio Excellence</h3>
+                            <p class="text-gray-300 text-sm">Voice dan music generation</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30">
+                            <div class="text-2xl mb-3">🚀</div>
+                            <h3 class="font-bold text-white mb-2">Ready to Create</h3>
+                            <p class="text-gray-300 text-sm">Siap untuk proyek nyata</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="../Materi4/index.html" 
+                           class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg text-white font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300">
+                            <span class="mr-2">➡️</span>
+                            Lanjut ke Materi 4
+                        </a>
+                        <a href="../Worksheets/03_Video_Audio_Generation_Worksheet.md" 
+                           class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg text-white font-semibold hover:from-purple-700 hover:to-pink-700 transition-all duration-300">
+                            <span class="mr-2">📝</span>
+                            Kerjakan Worksheet
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Navigation Controls -->
+    <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50">
+        <div class="flex items-center space-x-4 bg-black/40 backdrop-blur-lg rounded-full px-6 py-3 border border-white/10">
+            <button id="prevBtn" class="flex items-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                <span class="mr-2">←</span> Previous
+            </button>
+            <div class="text-white text-sm font-medium">
+                <span id="slideCounter">1 / 16</span>
+            </div>
+            <button id="nextBtn" class="flex items-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors duration-300">
+                Next <span class="ml-2">→</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>:scale-105 transition-transform duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-green-500 rounded-lg flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">L</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Luma Dream Machine</h3>
+                            <p class="text-sm text-gray-400">Dream Machine</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">Platform AI video dengan kemampuan realistis dan detail yang menakjubkan</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-500/30 rounded text-xs">Realistic</span>
+                        <span class="px-2 py-1 bg-green-500/30 rounded text-xs">High Detail</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-green-500/20 to-yellow-500/20 rounded-2xl p-6 border border-green-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-yellow-500 rounded-lg flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">S</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Stable Video Diffusion</h3>
+                            <p class="text-sm text-gray-400">Open Source</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">Model open-source untuk video generation dengan kontrol penuh dan customization</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-green-500/30 rounded text-xs">Open Source</span>
+                        <span class="px-2 py-1 bg-yellow-500/30 rounded text-xs">Customizable</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl p-6 border border-yellow-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">V</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">VEO 3 (Google)</h3>
+                            <p class="text-sm text-gray-400">Latest Model</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">Model video AI terbaru dari Google dengan kemampuan understanding yang superior</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-yellow-500/30 rounded text-xs">Advanced AI</span>
+                        <span class="px-2 py-1 bg-orange-500/30 rounded text-xs">Google Tech</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">H</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">HeyGen</h3>
+                            <p class="text-sm text-gray-400">Avatar Videos</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">Spesialis dalam pembuatan video avatar dan presentasi dengan AI</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-orange-500/30 rounded text-xs">Avatar</span>
+                        <span class="px-2 py-1 bg-red-500/30 rounded text-xs">Presentation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Platform Audio AI -->
+        <div id="slide5" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Platform Audio AI Terbaik
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Tools untuk voice cloning, music generation, dan audio enhancement
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-white mb-4">🎤 Voice & Speech AI</h3>
+                    <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg flex items-center justify-center mr-3">
+                                <span class="text-white font-bold">11</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">ElevenLabs</h4>
+                                <p class="text-sm text-gray-400">Voice AI Leader</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-4">Platform terdepan untuk voice cloning dan text-to-speech dengan kualitas natural</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-purple-500/30 rounded text-xs">Voice Cloning</span>
+                            <span class="px-2 py-1 bg-blue-500/30 rounded text-xs">Multilingual</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-lg flex items-center justify-center mr-3">
+                                <span class="text-white font-bold">M</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Murf AI</h4>
+                                <p class="text-sm text-gray-400">Professional Voiceover</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-4">AI voiceover dengan berbagai karakter suara untuk keperluan profesional</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-pink-500/30 rounded text-xs">Professional</span>
+                            <span class="px-2 py-1 bg-red-500/30 rounded text-xs">Multiple Voices</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-white mb-4">🎵 Music & Sound AI</h3>
+                    <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-green-500 rounded-lg flex items-center justify-center mr-3">
+                                <span class="text-white font-bold">S</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Suno AI</h4>
+                                <p class="text-sm text-gray-400">Music Generation</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-4">AI music generator yang dapat membuat lagu lengkap dengan lirik dan melodi</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-blue-500/30 rounded text-xs">Full Songs</span>
+                            <span class="px-2 py-1 bg-green-500/30 rounded text-xs">Lyrics + Music</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-500/20 to-yellow-500/20 rounded-2xl p-6 border border-green-500/30">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-yellow-500 rounded-lg flex items-center justify-center mr-3">
+                                <span class="text-white font-bold">U</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Udio</h4>
+                                <p class="text-sm text-gray-400">AI Music Studio</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-4">Platform AI music creation dengan kontrol kreatif yang mendalam</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-green-500/30 rounded text-xs">Creative Control</span>
+                            <span class="px-2 py-1 bg-yellow-500/30 rounded text-xs">Studio Quality</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl p-6 border border-yellow-500/30">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center mr-3">
+                                <span class="text-white font-bold">M</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Mubert</h4>
+                                <p class="text-sm text-gray-400">Ambient & Background</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-4">AI untuk background music dan ambient sound yang sempurna</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-yellow-500/30 rounded text-xs">Background</span>
+                            <span class="px-2 py-1 bg-orange-500/30 rounded text-xs">Ambient</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Platform Comparison Chart -->
+        <div id="slide6" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Perbandingan Platform
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Analisis mendalam fitur dan performa setiap platform
+                </p>
+            </div>
+            <div class="bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-2xl p-8 border border-purple-500/30">
+                <canvas id="platformChart" width="800" height="500" class="w-full h-auto"></canvas>
+            </div>
+        </div>
+
+        <!-- Slide 7: Framework CINEMA -->
+        <div id="slide7" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Framework CINEMA
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Metodologi sistematis untuk prompting video & audio AI yang efektif
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30 animate-slide-up">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-white">C</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Context</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Tentukan setting, waktu, tempat, dan suasana umum dari video/audio yang ingin dibuat
+                    </p>
+                    <div class="mt-4 p-3 bg-black/30 rounded-lg">
+                        <code class="text-purple-300 text-xs">"A serene morning in a Japanese garden..."</code>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30 animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-red-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-white">I</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Intent</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Jelaskan tujuan dan pesan yang ingin disampaikan melalui konten multimedia
+                    </p>
+                    <div class="mt-4 p-3 bg-black/30 rounded-lg">
+                        <code class="text-pink-300 text-xs">"To convey peace and mindfulness..."</code>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30 animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-green-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-white">N</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Narrative</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Struktur cerita atau alur yang akan diikuti dalam video/audio
+                    </p>
+                    <div class="mt-4 p-3 bg-black/30 rounded-lg">
+                        <code class="text-blue-300 text-xs">"Beginning with sunrise, then..."</code>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-green-500/20 to-yellow-500/20 rounded-2xl p-6 border border-green-500/30 animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-yellow-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-white">E</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Emotion</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Tentukan mood dan emosi yang ingin dibangkitkan pada audience
+                    </p>
+                    <div class="mt-4 p-3 bg-black/30 rounded-lg">
+                        <code class="text-green-300 text-xs">"Calm, peaceful, inspiring..."</code>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl p-6 border border-yellow-500/30 animate-slide-up" style="animation-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-white">M</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Medium</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Spesifikasi teknis: durasi, resolusi, style visual, genre musik
+                    </p>
+                    <div class="mt-4 p-3 bg-black/30 rounded-lg">
+                        <code class="text-yellow-300 text-xs">"4K, cinematic, 30 seconds..."</code>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30 animate-slide-up" style="animation-delay: 0.5s;">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl font-bold text-white">A</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Audience</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Target audience dan platform distribusi yang akan digunakan
+                    </p>
+                    <div class="mt-4 p-3 bg-black/30 rounded-lg">
+                        <code class="text-orange-300 text-xs">"Young professionals, Instagram..."</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Contoh Prompt Video -->
+        <div id="slide8" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Contoh Prompt Video AI
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Template dan contoh prompt untuk berbagai jenis video
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">🎬</span> Cinematic Scene
+                        </h3>
+                        <div class="bg-black/40 rounded-lg p-4 mb-4">
+                            <code class="text-purple-300 text-sm">
+                                "A majestic eagle soaring through misty mountain peaks at golden hour, cinematic wide shot, dramatic lighting, 4K resolution, slow motion, epic orchestral mood"
+                            </code>
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            <strong>Framework:</strong> Context (mountain peaks) + Intent (majestic) + Medium (cinematic, 4K)
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">📱</span> Social Media Content
+                        </h3>
+                        <div class="bg-black/40 rounded-lg p-4 mb-4">
+                            <code class="text-pink-300 text-sm">
+                                "Trendy young woman dancing in colorful urban street art background, vertical format, energetic vibe, bright colors, modern hip-hop style, 15 seconds"
+                            </code>
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            <strong>Framework:</strong> Audience (young) + Medium (vertical, 15s) + Emotion (energetic)
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">🏢</span> Corporate Video
+                        </h3>
+                        <div class="bg-black/40 rounded-lg p-4 mb-4">
+                            <code class="text-blue-300 text-sm">
+                                "Professional business meeting in modern glass office, diverse team collaborating, clean aesthetic, natural lighting, corporate style, inspiring and trustworthy mood"
+                            </code>
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            <strong>Framework:</strong> Context (office) + Audience (corporate) + Emotion (trustworthy)
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-500/20 to-yellow-500/20 rounded-2xl p-6 border border-green-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">🎨</span> Artistic Expression
+                        </h3>
+                        <div class="bg-black/40 rounded-lg p-4 mb-4">
+                            <code class="text-green-300 text-sm">
+                                "Abstract flowing liquid colors morphing and blending, psychedelic art style, hypnotic patterns, vibrant neon palette, seamless loop, meditative rhythm"
+                            </code>
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            <strong>Framework:</strong> Intent (artistic) + Medium (abstract) + Emotion (hypnotic)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Contoh Prompt Audio -->
+        <div id="slide9" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Contoh Prompt Audio AI
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Template untuk voice generation dan music creation
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-white mb-4">🎤 Voice Generation</h3>
+                    <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30">
+                        <h4 class="text-lg font-bold text-white mb-3">Professional Narrator</h4>
+                        <div class="bg-black/40 rounded-lg p-4 mb-4">
+                            <code class="text-purple-300 text-sm">
+                                "Warm, authoritative male voice, documentary style, clear pronunciation, moderate pace, professional tone for educational content"
+                            </code>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30">
+                        <h4 class="text-lg font-bold text-white mb-3">Character Voice</h4>
+                        <div class="bg-black/40 rounded-lg p-4 mb-4">
+                            <code class="text-pink-300 text-sm">
+                                "Energetic young female voice, friendly and enthusiastic, slight accent, conversational style for social media content"
+                            </code>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30">
+                        <h4 class="text-lg font-bold text-white mb-3">Multilingual</h4>
+                        <div class="bg-black/40 rounded-lg p-4 mb-4">
+                            <code class="text-blue-300 text-sm">
+                                "Native Indonesian speaker, clear articulation, formal tone for business presentation, confident delivery"
+                            </code>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-white mb-4">🎵 Music Generation</h3>
+                    <div class="bg-gradient-to-br from-green-500/20 to-yellow-500/20 rounded-2xl p-6 border border-green-500/30">
+                        <h4 class="text-lg font-bold text-white mb-3">Background Music</h4>
+                        <div class="bg-black/40 rounded-lg p-4 mb-4">
+                            <code class="text-green-300 text-sm">
+                                "Uplifting corporate background music, acoustic guitar and piano, 120 BPM, inspirational mood, 2 minutes loop"
+                            </code>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl p-6 border border-yellow-500/30">
+                        <h4 class="text-lg font-bold text-white mb-3">Full Song</h4>
+                        <div class="bg-black/40 rounded-lg p-4 mb-4">
+                            <code class="text-yellow-300 text-sm">
+                                "Pop ballad about overcoming challenges, female vocals, emotional bridge, modern production, 3:30 duration"
+                            </code>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30">
+                        <h4 class="text-lg font-bold text-white mb-3">Ambient Sound</h4>
+                        <div class="bg-black/40 rounded-lg p-4 mb-4">
+                            <code class="text-orange-300 text-sm">
+                                "Peaceful forest ambience, gentle rain, bird sounds, meditation background, seamless 10-minute loop"
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Teknik Advanced -->
+        <div id="slide10" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Teknik Advanced
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Strategi lanjutan untuk hasil video dan audio yang profesional
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">🎬</span> Camera Movement Control
+                        </h3>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li>• <strong>Pan:</strong> "Camera slowly pans left to right"</li>
+                            <li>• <strong>Zoom:</strong> "Gradual zoom in on subject's face"</li>
+                            <li>• <strong>Dolly:</strong> "Camera moves forward through the scene"</li>
+                            <li>• <strong>Orbit:</strong> "Circular camera movement around object"</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">💡</span> Lighting Techniques
+                        </h3>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li>• <strong>Golden Hour:</strong> "Warm sunset lighting"</li>
+                            <li>• <strong>Dramatic:</strong> "High contrast chiaroscuro"</li>
+                            <li>• <strong>Soft:</strong> "Diffused natural window light"</li>
+                            <li>• <strong>Neon:</strong> "Cyberpunk neon glow"</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">🎭</span> Character Consistency
+                        </h3>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li>• Gunakan reference image yang sama</li>
+                            <li>• Deskripsi detail karakter yang konsisten</li>
+                            <li>• Maintain style dan aesthetic</li>
+                            <li>• Iterative refinement process</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-green-500/20 to-yellow-500/20 rounded-2xl p-6 border border-green-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">🎵</span> Audio Layering
+                        </h3>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li>• <strong>Voice:</strong> Primary narration/dialogue</li>
+                            <li>• <strong>Music:</strong> Background emotional support</li>
+                            <li>• <strong>SFX:</strong> Environmental sound effects</li>
+                            <li>• <strong>Ambience:</strong> Atmospheric background</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl p-6 border border-yellow-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">⚡</span> Optimization Tips
+                        </h3>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li>• Batch processing untuk efisiensi</li>
+                            <li>• A/B testing different prompts</li>
+                            <li>• Progressive refinement strategy</li>
+                            <li>• Quality vs speed trade-offs</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">🔄</span> Workflow Integration
+                        </h3>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li>• Pre-production planning</li>
+                            <li>• AI generation phase</li>
+                            <li>• Post-production enhancement</li>
+                            <li>• Distribution optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Use Cases -->
+        <div id="slide11" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Use Cases Video & Audio AI
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Aplikasi praktis dalam berbagai industri dan kebutuhan
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl p-6 border border-purple-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">📱</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Social Media Content</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Instagram Reels & Stories</li>
+                        <li>• TikTok viral videos</li>
+                        <li>• YouTube Shorts</li>
+                        <li>• Podcast intros</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-red-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🏢</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Corporate Communications</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Company presentations</li>
+                        <li>• Training materials</li>
+                        <li>• Product demos</li>
+                        <li>• Internal announcements</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500/20 to-green-500/20 rounded-2xl p-6 border border-blue-500/30 hover

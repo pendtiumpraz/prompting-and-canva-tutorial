@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pembelajaran - AI & Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-cyan: #00fff2;
+            --neon-pink: #ff00ff;
+            --neon-blue: #0066ff;
+            --neon-purple: #8000ff;
+            --neon-green: #00ff00;
+            --dark-bg: #0a0a0f;
+            --darker-bg: #050508;
+            --card-bg: rgba(15, 15, 25, 0.85);
+            --card-border: rgba(0, 255, 242, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --shadow-neon: 0 0 20px rgba(0, 255, 242, 0.3);
+            --shadow-neon-hover: 0 0 40px rgba(0, 255, 242, 0.6);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(0deg, rgba(0, 255, 242, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 242, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 102, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(128, 0, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue), var(--neon-pink), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 242, 0.5));
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 255, 242, 0.5)); }
+            50% { filter: drop-shadow(0 0 35px rgba(0, 255, 242, 0.9)); }
+        }
+
+        header p {
+            font-size: clamp(1.2rem, 2vw, 1.6rem);
+            font-weight: 400;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .portals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .portal-card {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-neon);
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .portal-card:nth-child(1) { 
+            animation-delay: 0.2s;
+        }
+        .portal-card:nth-child(2) { 
+            animation-delay: 0.4s;
+        }
+
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .portal-card:nth-child(1)::before {
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .portal-card:nth-child(2)::before {
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .portal-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: var(--shadow-neon-hover);
+        }
+
+        .portal-card:hover::before {
+            height: 100%;
+            opacity: 0.1;
+        }
+
+        .portal-icon {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 242, 0.6));
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+
+        .portal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        .portal-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .portal-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .portal-stat {
+            text-align: center;
+        }
+
+        .portal-stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 255, 242, 0.5);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .portal-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-portal {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+            color: var(--dark-bg);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(0, 255, 242, 0.5);
+            border: 2px solid var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-portal::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn-portal:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn-portal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(0, 255, 242, 0.8);
+        }
+
+        .portal-card:nth-child(2) .btn-portal {
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.5);
+        }
+
+        .portal-card:nth-child(2) .btn-portal:hover {
+            box-shadow: 0 0 40px rgba(255, 0, 255, 0.8);
+        }
+
+        .additional-link {
+            margin-top: 60px;
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.8s both;
+        }
+
+        .additional-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: rgba(0, 255, 242, 0.1);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .additional-link a:hover {
+            background: rgba(0, 255, 242, 0.2);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 242, 0.4);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px 20px;
+            color: var(--text-secondary);
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .portals-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .portal-card {
+                padding: 40px 30px;
+            }
+
+            header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Learning Portal</h1>
+            <p>Pilih jalur pembelajaran Anda: Desain Grafis atau AI & Prompt Engineering</p>
+        </header>
+
+        <div class="portals-grid">
+            <!-- Portal 1: Canva Design -->
+            <div class="portal-card">
+                <span class="portal-icon">🎨</span>
+                <h2 class="portal-title">Canva Design</h2>
+                <p class="portal-description">Kuasai desain grafis profesional dengan Canva untuk semua kebutuhan kreatif Anda</p>
+                
+                <div class="portal-stats">
+                    <div class="portal-stat">
+                        <span class="portal-stat-number">4</span>
+                        <span class="portal-stat-label">Modul</span>
+                    </div>
+                    <div class="portal-stat">
+                        <span class="portal-stat-number">6</span>
+                        <span class="portal-stat-label">Jam</span>
+                    </div>
+                    <div class="portal-stat">
+                        <span class="portal-stat-number">70%</span>
+                        <span class="portal-stat-label">Praktik</span>
+                    </div>
+                </div>
+
+                <a href="portal-canva.html" class="btn-portal">Masuk Portal →</a>
+            </div>
+
+            <!-- Portal 2: Prompt Engineering -->
+            <div class="portal-card">
+                <span class="portal-icon">🤖</span>
+                <h2 class="portal-title">Prompt Engineering</h2>
+                <p class="portal-description">Kuasai seni berkomunikasi dengan AI dan maksimalkan produktivitas hingga 10x lipat</p>
+                
+                <div class="portal-stats">
+                    <div class="portal-stat">
+                        <span class="portal-stat-number">4</span>
+                        <span class="portal-stat-label">Modul</span>
+                    </div>
+                    <div class="portal-stat">
+                        <span class="portal-stat-number">3-4</span>
+                        <span class="portal-stat-label">Jam</span>
+                    </div>
+                    <div class="portal-stat">
+                        <span class="portal-stat-number">50+</span>
+                        <span class="portal-stat-label">AI Tools</span>
+                    </div>
+                </div>
+
+                <a href="portal-prompting.html" class="btn-portal">Masuk Portal →</a>
+            </div>
+        </div>
+
+        <div class="additional-link">
+            <a href="ai-portal/index.html" target="_blank">
+                <span style="font-size: 1.5rem;">🛠️</span>
+                <span>Jelajahi 100+ AI Tools</span>
+            </a>
+        </div>
+
+        <footer>
+            <p>© 2025 - Portal Pembelajaran AI & Design | Mulai perjalanan belajar Anda sekarang!</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Portal</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --dark-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-bg-dark: rgba(30, 30, 50, 0.95);
+            --text-primary: #333;
+            --text-primary-dark: #e0e0e0;
+            --text-secondary: #666;
+            --text-secondary-dark: #b0b0b0;
+            --accent-color: #667eea;
+            --accent-color-dark: #8b9aff;
+            --accent-rgb: 102, 126, 234;
+            --shadow-light: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --shadow-dark: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --border-radius: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            color: var(--text-primary);
+            transition: var(--transition);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background: var(--dark-gradient);
+            color: var(--text-primary-dark);
+            --accent-rgb: 139, 154, 255;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="0.5" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 12px 20px;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .search-container {
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 600px;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-light);
+            outline: none;
+            transition: var(--transition);
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .search-box {
+            background: var(--card-bg-dark);
+            color: var(--text-primary-dark);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .search-box:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        body.dark-mode .search-box:focus {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+
+        .search-box::placeholder {
+            color: var(--text-secondary);
+        }
+
+        body.dark-mode .search-box::placeholder {
+            color: var(--text-secondary-dark);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        body.dark-mode .category-card {
+            background: var(--card-bg-dark);
+            box-shadow: var(--shadow-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .category-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        body.dark-mode .category-card:hover {
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        body.dark-mode .category-title {
+            color: var(--text-primary-dark);
+        }
+
+        .category-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        body.dark-mode .category-description {
+            color: var(--text-secondary-dark);
+        }
+
+        .category-count {
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        body.dark-mode .category-count {
+            background: var(--accent-color-dark);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        body.dark-mode .tool-card {
+            background: var(--card-bg-dark);
+            box-shadow: var(--shadow-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tool-card:hover::before {
+            opacity: 1;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: var(--accent-color);
+        }
+
+        body.dark-mode .tool-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .tool-title-section {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tool-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        body.dark-mode .tool-name {
+            color: var(--text-primary-dark);
+        }
+
+        .tool-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1rem;
+        }
+
+        .rating-value {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        body.dark-mode .rating-value {
+            color: var(--text-secondary-dark);
+        }
+
+        .tool-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        body.dark-mode .tool-description {
+            color: var(--text-secondary-dark);
+        }
+
+        .tool-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tool-tag {
+            background: rgba(var(--accent-rgb), 0.1);
+            color: var(--accent-color);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid rgba(var(--accent-rgb), 0.2);
+        }
+
+        .tool-category {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color), #667eea);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            align-self: flex-start;
+        }
+
+        body.dark-mode .tool-category {
+            background: linear-gradient(135deg, var(--accent-color-dark), #8b9aff);
+        }
+
+        .back-button {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            color: var(--text-primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        body.dark-mode .back-button {
+            background: var(--card-bg-dark);
+            color: var(--text-primary-dark);
+            box-shadow: var(--shadow-dark);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        body.dark-mode .back-button:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Smooth animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-card, .tool-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .category-card, .tool-card {
+                padding: 20px;
+            }
+            
+            .theme-toggle {
+                position: fixed;
+                top: 15px;
+                right: 15px;
+                z-index: 1000;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-card, .tool-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="theme-toggle" id="themeToggle">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">Dark</span>
+            </button>
+            <h1>🤖 AI Tools Portal</h1>
+            <p>Discover the best AI tools for your needs</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="Search AI tools..." id="searchInput">
+        </div>
+
+        <div id="homeView">
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Categories will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div id="categoryView" class="hidden">
+            <button class="back-button" id="backButton">← Back to Categories</button>
+            <div class="tools-grid" id="toolsGrid">
+                <!-- Tools will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="ai-tools.js"></script>
+    <script>
+        class AIPortal {
+            constructor() {
+                this.tools = [];
+                this.filteredTools = [];
+                this.currentCategory = null;
+                this.categories = {
+                    'text': {
+                        name: 'Text Generation',
+                        icon: '✍️',
+                        description: 'AI tools for writing, content creation, and text processing'
+                    },
+                    'image': {
+                        name: 'Image Generation',
+                        icon: '🎨',
+                        description: 'Create stunning visuals and artwork with AI'
+                    },
+                    'video': {
+                        name: 'Video Generation',
+                        icon: '🎬',
+                        description: 'Generate and edit videos using artificial intelligence'
+                    },
+                    'audio': {
+                        name: 'Audio Generation',
+                        icon: '🎵',
+                        description: 'Create music, voices, and audio content with AI'
+                    },
+                    'coding': {
+                        name: 'Coding & Design',
+                        icon: '💻',
+                        description: 'AI-powered development and design tools'
+                    },
+                    'productivity': {
+                        name: 'Productivity',
+                        icon: '⚡',
+                        description: 'Boost efficiency with AI automation tools'
+                    }
+                };
+                this.init();
+            }
+
+            init() {
+                this.loadAllTools();
+                this.setupEventListeners();
+                this.showHomeView();
+            }
+
+            loadAllTools() {
+                if (typeof aiToolsData !== 'undefined') {
+                    this.tools = aiToolsData;
+                    this.filteredTools = aiToolsData;
+                } else {
+                    console.error('aiToolsData not found');
+                    this.tools = [];
+                    this.filteredTools = [];
+                }
+            }
+
+            setupEventListeners() {
+                const searchInput = document.getElementById('searchInput');
+                const backButton = document.getElementById('backButton');
+
+                searchInput.addEventListener('input', (e) => {
+                    this.searchTools(e.target.value);
+                });
+
+                backButton.addEventListener('click', () => {
+                    this.showHomeView();
+                });
+            }
+
+            searchTools(query) {
+                if (!query.trim()) {
+                    this.filteredTools = this.tools;
+                } else {
+                    this.filteredTools = this.tools.filter(tool => 
+                        tool.name.toLowerCase().includes(query.toLowerCase()) ||
+                        tool.description.toLowerCase().includes(query.toLowerCase()) ||
+                        tool.category.toLowerCase().includes(query.toLowerCase())
+                    );
+                }
+                
+                if (this.currentCategory) {
+                    this.showCategoryView(this.currentCategory);
+                } else {
+                    this.updateCategoryCounts();
+                    this.renderCategories();
+                }
+            }
+
+            showHomeView() {
+                document.getElementById('homeView').classList.remove('hidden');
+                document.getElementById('categoryView').classList.add('hidden');
+                document.getElementById('backButton').classList.add('hidden');
+                this.currentCategory = null;
+                this.updateCategoryCounts();
+                this.renderCategories();
+            }
+
+            showCategoryView(categoryId) {
+                document.getElementById('homeView').classList.add('hidden');
+                document.getElementById('categoryView').classList.remove('hidden');
+                document.getElementById('backButton').classList.remove('hidden');
+                this.currentCategory = categoryId;
+                this.renderTools(categoryId);
+            }
+
+            updateCategoryCounts() {
+                Object.keys(this.categories).forEach(categoryId => {
+                    const count = this.filteredTools.filter(tool => {
+                        const toolCategory = tool.category.toLowerCase();
+                        if (categoryId === 'text') return toolCategory.includes('text') || toolCategory.includes('writing');
+                        if (categoryId === 'image') return toolCategory.includes('image') || toolCategory.includes('photo');
+                        if (categoryId === 'video') return toolCategory.includes('video');
+                        if (categoryId === 'audio') return toolCategory.includes('audio') || toolCategory.includes('music');
+                        if (categoryId === 'coding') return toolCategory.includes('coding') || toolCategory.includes('design') || toolCategory.includes('development');
+                        if (categoryId === 'productivity') return toolCategory.includes('productivity');
+                        return false;
+                    }).length;
+                    this.categories[categoryId].count = count;
+                });
+            }
+
+            renderCategories() {
+                const categoriesGrid = document.getElementById('categoriesGrid');
+                categoriesGrid.innerHTML = '';
+
+                Object.entries(this.categories).forEach(([categoryId, category]) => {
+                    const categoryCard = document.createElement('div');
+                    categoryCard.className = 'category-card';
+                    categoryCard.innerHTML = `
+                        <div class="category-icon">${category.icon}</div>
+                        <div class="category-title">${category.name}</div>
+                        <div class="category-description">${category.description}</div>
+                        <div class="category-count">${category.count || 0} tools</div>
+                    `;
+                    
+                    categoryCard.addEventListener('click', () => {
+                        this.showCategoryView(categoryId);
+                    });
+                    
+                    categoriesGrid.appendChild(categoryCard);
+                });
+            }
+
+            renderTools(categoryId) {
+                const toolsGrid = document.getElementById('toolsGrid');
+                toolsGrid.innerHTML = '';
+
+                const categoryTools = this.filteredTools.filter(tool => {
+                    const toolCategory = tool.category.toLowerCase();
+                    if (categoryId === 'text') return toolCategory.includes('text') || toolCategory.includes('writing');
+                    if (categoryId === 'image') return toolCategory.includes('image') || toolCategory.includes('photo');
+                    if (categoryId === 'video') return toolCategory.includes('video');
+                    if (categoryId === 'audio') return toolCategory.includes('audio') || toolCategory.includes('music');
+                    if (categoryId === 'coding') return toolCategory.includes('coding') || toolCategory.includes('design') || toolCategory.includes('development');
+                    if (categoryId === 'productivity') return toolCategory.includes('productivity');
+                    return false;
+                });
+
+                categoryTools.forEach(tool => {
+                    const toolCard = document.createElement('div');
+                    toolCard.className = 'tool-card';
+                    toolCard.innerHTML = `
+                        <div class="tool-header">
+                            <div class="tool-icon">${tool.icon || '🔧'}</div>
+                            <div class="tool-title-section">
+                                <div class="tool-name">${tool.name}</div>
+                                <div class="tool-rating">
+                                    <span class="stars">${this.generateStars(tool.rating || 4.0)}</span>
+                                    <span class="rating-value">${tool.rating || '4.0'}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tool-description">${tool.description}</div>
+                        <div class="tool-footer">
+                            <div class="tool-tags">
+                                ${(tool.tags || []).map(tag => `<span class="tool-tag">${tag}</span>`).join('')}
+                            </div>
+                            <div class="tool-category">${tool.category}</div>
+                        </div>
+                    `;
+                    
+                    toolCard.addEventListener('click', () => {
+                        if (tool.url) {
+                            window.open(tool.url, '_blank');
+                        }
+                    });
+                    
+                    toolsGrid.appendChild(toolCard);
+                });
+            }
+
+            generateStars(rating) {
+                const fullStars = Math.floor(rating);
+                const hasHalfStar = rating % 1 >= 0.5;
+                let stars = '';
+                
+                for (let i = 0; i < fullStars; i++) {
+                    stars += '★';
+                }
+                
+                if (hasHalfStar) {
+                    stars += '☆';
+                }
+                
+                return stars;
+            }
+        }
+
+        // Dark mode functionality
+        class ThemeManager {
+            constructor() {
+                this.themeToggle = document.getElementById('themeToggle');
+                this.themeIcon = document.getElementById('themeIcon');
+                this.themeText = document.getElementById('themeText');
+                this.init();
+            }
+
+            init() {
+                // Check for saved theme preference or default to light mode
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                this.setTheme(savedTheme);
+                
+                // Add event listener for theme toggle
+                this.themeToggle.addEventListener('click', () => {
+                    this.toggleTheme();
+                });
+            }
+
+            setTheme(theme) {
+                if (theme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                    this.themeIcon.textContent = '☀️';
+                    this.themeText.textContent = 'Light';
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    this.themeIcon.textContent = '🌙';
+                    this.themeText.textContent = 'Dark';
+                }
+                localStorage.setItem('theme', theme);
+            }
+
+            toggleTheme() {
+                const currentTheme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                this.setTheme(newTheme);
+            }
+        }
+
+        // Initialize the portal and theme manager when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new AIPortal();
+            new ThemeManager();
+        });
+    </script>
+</body>
+</html>

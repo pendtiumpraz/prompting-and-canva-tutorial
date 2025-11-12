@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 4: Code Generation dengan AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-purple-900 to-violet-900 text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                            Code Generation dengan AI
+                        </h1>
+                        <p class="text-sm text-gray-400">Materi 4 - Kurikulum AI & WordPress</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-400">
+                        <span id="slideCounterNav">1 / 13</span>
+                    </div>
+                    <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300 ease-out" style="width: 7.7%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative pt-20">
+        <!-- Slide 1: Title -->
+        <div id="slide1" class="slide active max-w-6xl mx-auto px-6">
+            <div class="text-center">
+                <div class="mb-8 animate-fade-in">
+                    <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full border border-blue-500/30 mb-6">
+                        <span class="text-white text-lg font-medium">💻 Materi 4</span>
+                    </div>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-slide-up">
+                    Code Generation dengan AI
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-4xl mx-auto animate-slide-up delay-200">
+                    Revolusi pengembangan software dengan AI coding assistants dan automated code generation
+                </p>
+                <div class="grid md:grid-cols-3 gap-6 mb-8 animate-slide-up delay-300">
+                    <div class="bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl p-6 border border-blue-500/30">
+                        <div class="text-3xl mb-3">🤖</div>
+                        <h3 class="font-bold text-white mb-2">AI Coding Tools</h3>
+                        <p class="text-gray-300 text-sm">GitHub Copilot, ChatGPT, Claude</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl p-6 border border-purple-500/30">
+                        <div class="text-3xl mb-3">⚡</div>
+                        <h3 class="font-bold text-white mb-2">Productivity Boost</h3>
+                        <p class="text-gray-300 text-sm">10x faster development</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30">
+                        <div class="text-3xl mb-3">🎯</div>
+                        <h3 class="font-bold text-white mb-2">Multi-Language</h3>
+                        <p class="text-gray-300 text-sm">Python, JavaScript, Java, C++</p>
+                    </div>
+                </div>
+                <div class="animate-bounce-in delay-500">
+                    <div class="text-6xl mb-4">🚀</div>
+                    <p class="text-lg text-gray-400">Mari kuasai masa depan programming!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Definition & Benefits -->
+        <div id="slide2" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Apa itu Code Generation AI?
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Teknologi AI yang dapat menghasilkan, melengkapi, dan mengoptimalkan kode programming secara otomatis
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl p-6 border border-blue-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">🎯</span> Definisi
+                        </h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">•</span>
+                                <span>AI yang memahami natural language dan mengkonversinya menjadi kode</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">•</span>
+                                <span>Sistem yang dapat melengkapi kode berdasarkan context</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">•</span>
+                                <span>Tool yang membantu debugging dan optimasi kode</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-400 mr-2">•</span>
+                                <span>Assistant yang mendukung multiple programming languages</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl p-6 border border-purple-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">✨</span> Manfaat Utama
+                        </h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-purple-400 mr-2">•</span>
+                                <span><strong>Produktivitas:</strong> Coding 5-10x lebih cepat</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-purple-400 mr-2">•</span>
+                                <span><strong>Learning:</strong> Belajar best practices secara real-time</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-purple-400 mr-2">•</span>
+                                <span><strong>Quality:</strong> Kode yang lebih clean dan optimized</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-purple-400 mr-2">•</span>
+                                <span><strong>Innovation:</strong> Fokus pada logic, bukan syntax</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Popular AI Coding Platforms -->
+        <div id="slide3" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Platform AI Coding Terpopuler
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Tools AI coding yang wajib dikuasai oleh developer modern
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-gray-500/20 to-black/20 rounded-2xl p-6 border border-gray-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-gray-600 to-black rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🐙</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">GitHub Copilot</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• AI pair programmer</li>
+                        <li>• Terintegrasi dengan VS Code</li>
+                        <li>• Autocomplete cerdas</li>
+                        <li>• $10/bulan (free untuk students)</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-green-500/20 to-teal-500/20 rounded-2xl p-6 border border-green-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🤖</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">ChatGPT/GPT-4</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Conversational coding</li>
+                        <li>• Code explanation & debugging</li>
+                        <li>• Architecture planning</li>
+                        <li>• $20/bulan (free tier available)</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🧠</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Claude (Anthropic)</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Advanced reasoning</li>
+                        <li>• Large context window</li>
+                        <li>• Code review & refactoring</li>
+                        <li>• $20/bulan (free tier available)</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500/20 to-indigo-500/20 rounded-2xl p-6 border border-blue-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">⚡</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Cursor IDE</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• AI-first code editor</li>
+                        <li>• Natural language editing</li>
+                        <li>• Codebase understanding</li>
+                        <li>• $20/bulan (free tier available)</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500/20 to-violet-500/20 rounded-2xl p-6 border border-purple-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-violet-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🔮</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Replit AI</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Cloud-based development</li>
+                        <li>• Collaborative coding</li>
+                        <li>• Instant deployment</li>
+                        <li>• $7/bulan (free tier available)</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-pink-500/20 to-rose-500/20 rounded-2xl p-6 border border-pink-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-rose-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🎯</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Tabnine</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• AI code completion</li>
+                        <li>• Privacy-focused</li>
+                        <li>• Team collaboration</li>
+                        <li>• $12/bulan (free tier available)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Platform Comparison Chart -->
+        <div id="slide4" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Perbandingan Platform
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Analisis mendalam fitur dan performa setiap platform AI coding
+                </p>
+            </div>
+            <div class="bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-2xl p-8 border border-blue-500/30">
+                <canvas id="platformChart" class="mx-auto"></canvas>
+                <div class="chart-legend mt-6">
+                    <div class="legend-item">
+                        <div class="legend-color bg-gray-600"></div>
+                        <span>GitHub Copilot</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color bg-green-500"></div>
+                        <span>ChatGPT</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color bg-orange-500"></div>
+                        <span>Claude</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color bg-blue-500"></div>
+                        <span>Cursor</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color bg-purple-500"></div>
+                        <span>Replit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: CODE Framework -->
+        <div id="slide5" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Framework CODE untuk AI Prompting
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Metodologi sistematis untuk mendapatkan hasil coding AI yang optimal
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl p-6 border border-blue-500/30 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold">C</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Context</h3>
+                    <p class="text-gray-300 text-sm">
+                        Berikan konteks project, tech stack, dan requirements yang jelas
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl p-6 border border-purple-500/30 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold">O</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Objective</h3>
+                    <p class="text-gray-300 text-sm">
+                        Definisikan tujuan spesifik: function, class, atau feature yang diinginkan
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-green-500/20 to-teal-500/20 rounded-2xl p-6 border border-green-500/30 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold">D</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Details</h3>
+                    <p class="text-gray-300 text-sm">
+                        Spesifikasi teknis: input/output, error handling, performance requirements
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold">E</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Examples</h3>
+                    <p class="text-gray-300 text-sm">
+                        Berikan contoh input/output atau reference code untuk guidance
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Prompt Examples -->
+        <div id="slide6" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Contoh Prompt yang Efektif
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Template dan contoh prompt untuk berbagai skenario coding
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl p-6 border border-blue-500/30">
+                        <h3 class="text-lg font-bold text-white mb-4">🔧 Function Creation</h3>
+                        <div class="bg-black/30 rounded-lg p-4 text-sm font-mono">
+                            <div class="text-green-400 mb-2"># Context:</div>
+                            <div class="text-gray-300 mb-2">Python web scraping project using requests and BeautifulSoup</div>
+                            <div class="text-green-400 mb-2"># Objective:</div>
+                            <div class="text-gray-300 mb-2">Create a function to extract product prices from e-commerce site</div>
+                            <div class="text-green-400 mb-2"># Details:</div>
+                            <div class="text-gray-300 mb-2">- Input: URL string<br>- Output: List of prices as floats<br>- Handle connection errors<br>- Add rate limiting</div>
+                            <div class="text-green-400 mb-2"># Example:</div>
+                            <div class="text-gray-300">extract_prices('https://shop.com/products') → [29.99, 45.50, 12.99]</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl p-6 border border-purple-500/30">
+                        <h3 class="text-lg font-bold text-white mb-4">🏗️ Class Design</h3>
+                        <div class="bg-black/30 rounded-lg p-4 text-sm font-mono">
+                            <div class="text-green-400 mb-2"># Context:</div>
+                            <div class="text-gray-300 mb-2">React TypeScript project for task management app</div>
+                            <div class="text-green-400 mb-2"># Objective:</div>
+                            <div class="text-gray-300 mb-2">Create a Task component with CRUD operations</div>
+                            <div class="text-green-400 mb-2"># Details:</div>
+                            <div class="text-gray-300 mb-2">- Props: task object, onUpdate, onDelete callbacks<br>- State: editing mode, validation<br>- Features: inline editing, status toggle<br>- Styling: Tailwind CSS</div>
+                            <div class="text-green-400 mb-2"># Example:</div>
+                            <div class="text-gray-300">&lt;Task task={{id: 1, title: 'Learn AI', completed: false}} /&gt;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Advanced Techniques -->
+        <div id="slide7" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Teknik Advanced AI Coding
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Strategi lanjutan untuk memaksimalkan produktivitas dengan AI
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl p-6 border border-blue-500/30">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center">
+                        <span class="mr-2">🔄</span> Iterative Refinement
+                    </h3>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li>• Start dengan basic implementation</li>
+                        <li>• Request optimizations step by step</li>
+                        <li>• Add error handling incrementally</li>
+                        <li>• Refactor untuk readability</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl p-6 border border-purple-500/30">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center">
+                        <span class="mr-2">🧩</span> Code Decomposition
+                    </h3>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li>• Break complex problems into smaller parts</li>
+                        <li>• Generate helper functions first</li>
+                        <li>• Build main logic step by step</li>
+                        <li>• Test each component individually</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-green-500/20 to-teal-500/20 rounded-2xl p-6 border border-green-500/30">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center">
+                        <span class="mr-2">🎯</span> Context Management
+                    </h3>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li>• Provide relevant code snippets</li>
+                        <li>• Share project structure</li>
+                        <li>• Include dependency information</li>
+                        <li>• Mention coding standards</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center">
+                        <span class="mr-2">🔍</span> Code Review & Debug
+                    </h3>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li>• Ask AI to review your code</li>
+                        <li>• Request security vulnerability check</li>
+                        <li>• Get performance optimization suggestions</li>
+                        <li>• Debug dengan error messages</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl p-6 border border-yellow-500/30">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center">
+                        <span class="mr-2">📚</span> Documentation & Tests
+                    </h3>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li>• Generate comprehensive docstrings</li>
+                        <li>• Create unit tests automatically</li>
+                        <li>• Write API documentation</li>
+                        <li>• Generate usage examples</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-pink-500/20 to-rose-500/20 rounded-2xl p-6 border border-pink-500/30">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center">
+                        <span class="mr-2">🚀</span> Architecture Planning
+                    </h3>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li>• Design system architecture</li>
+                        <li>• Plan database schemas</li>
+                        <li>• Create API specifications</li>
+                        <li>• Design patterns recommendations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Use Cases -->
+        <div id="slide8" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Use Cases AI Code Generation
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Aplikasi praktis AI coding dalam berbagai domain pengembangan software
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl p-6 border border-blue-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🌐</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Web Development</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• React/Vue components</li>
+                        <li>• API endpoints</li>
+                        <li>• Database queries</li>
+                        <li>• Authentication systems</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl p-6 border border-purple-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">📱</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Mobile Apps</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Flutter/React Native screens</li>
+                        <li>• State management</li>
+                        <li>• Navigation systems</li>
+                        <li>• Platform integrations</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-green-500/20 to-teal-500/20 rounded-2xl p-6 border border-green-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">🤖</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Data Science & AI</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Data preprocessing</li>
+                        <li>• ML model training</li>
+                        <li>• Visualization scripts</li>
+                        <li>• Pipeline automation</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30 hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">⚙️</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">DevOps & Automation</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• CI/CD pipelines</li>
+                        <li>• Infrastructure as Code</li>
+                        <li>• Monitoring scripts</li>
+                        <li>• Deployment automation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Best Practices -->
+        <div id="slide9" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Best Practices
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Panduan untuk menggunakan AI coding tools secara efektif dan bertanggung jawab
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-green-500/20 to-teal-500/20 rounded-2xl p-6 border border-green-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">✅</span> Do's
+                        </h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-2">•</span>
+                                <span>Review dan understand setiap line code yang di-generate</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-2">•</span>
+                                <span>Test thoroughly sebelum deploy ke production</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-2">•</span>
+                                <span>Gunakan AI untuk learning dan improve skills</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-2">•</span>
+                                <span>Maintain coding standards dan best practices</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-400 mr-2">•</span>
+                                <span>Document AI-generated code dengan proper comments</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-red-500/20 to-pink-500/20 rounded-2xl p-6 border border-red-500/30">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span class="mr-2">❌</span> Don'ts
+                        </h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-2">•</span>
+                                <span>Jangan copy-paste code tanpa memahami logic-nya</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-2">•</span>
+                                <span>Hindari over-dependency pada AI untuk basic coding</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-2">•</span>
+                                <span>Jangan share sensitive data atau credentials</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-2">•</span>
+                                <span>Hindari generate code untuk critical security functions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-2">•</span>
+                                <span>Jangan abaikan code review dan quality assurance</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Quick Wins -->
+        <div id="slide10" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Quick Wins
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Strategi cepat untuk boost produktivitas coding dengan AI
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl p-6 border border-blue-500/30 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">⚡</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Setup AI IDE</h3>
+                    <p class="text-gray-300 text-sm">
+                        Install GitHub Copilot atau Cursor IDE untuk instant AI assistance
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl p-6 border border-purple-500/30 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📝</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Prompt Templates</h3>
+                    <p class="text-gray-300 text-sm">
+                        Buat library prompt templates untuk task yang sering dilakukan
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-pink-500/20 to-red-500/20 rounded-2xl p-6 border border-pink-500/30 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🔄</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Iterative Development</h3>
+                    <p class="text-gray-300 text-sm">
+                        Start simple, kemudian refine dengan AI untuk optimization
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Summary -->
+        <div id="slide11" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Ringkasan Materi
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl p-6 border border-blue-500/30">
+                        <div class="text-3xl mb-3">🤖</div>
+                        <h3 class="font-bold text-white mb-2">AI Coding Tools</h3>
+                        <p class="text-gray-300 text-sm">Copilot, ChatGPT, Claude, Cursor</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl p-6 border border-purple-500/30">
+                        <div class="text-3xl mb-3">🎯</div>
+                        <h3 class="font-bold text-white mb-2">CODE Framework</h3>
+                        <p class="text-gray-300 text-sm">Context, Objective, Details, Examples</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-500/20 to-teal-500/20 rounded-2xl p-6 border border-green-500/30">
+                        <div class="text-3xl mb-3">⚡</div>
+                        <h3 class="font-bold text-white mb-2">Advanced Techniques</h3>
+                        <p class="text-gray-300 text-sm">Iterative refinement, decomposition</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30">
+                        <div class="text-3xl mb-3">🚀</div>
+                        <h3 class="font-bold text-white mb-2">Best Practices</h3>
+                        <p class="text-gray-300 text-sm">Review, test, understand, document</p>
+                    </div>
+                </div>
+                <p class="text-xl text-gray-300 mb-8 max-w-4xl mx-auto">
+                    Anda telah menguasai fundamental dan teknik advanced untuk code generation dengan AI. 
+                    Saatnya praktik dengan worksheet untuk menjadi AI-powered developer!
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Worksheet Introduction -->
+        <div id="slide12" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center">
+                <div class="mb-8">
+                    <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full border border-blue-500/30 mb-6">
+                        <span class="text-white text-lg font-medium">💻 Saatnya Coding!</span>
+                    </div>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Worksheet: Code Generation dengan AI
+                </h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    Praktik langsung dengan 8 latihan komprehensif untuk menguasai AI coding
+                </p>
+                <div class="bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-2xl p-8 border border-blue-500/30 mb-8">
+                    <div class="grid md:grid-cols-2 gap-6 text-left">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-3">🎯 Yang Akan Anda Pelajari:</h3>
+                            <ul class="space-y-2 text-gray-300">
+                                <li>• Setup dan mastery AI coding tools</li>
+                                <li>• Prompt engineering untuk coding</li>
+                                <li>• Full-stack development dengan AI</li>
+                                <li>• Advanced coding techniques</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-3">⏱️ Estimasi Waktu:</h3>
+                            <ul class="space-y-2 text-gray-300">
+                                <li>• AI Tools Mastery: 45 menit</li>
+                                <li>• Prompt Engineering: 30 menit</li>
+                                <li>• Full-stack Development: 90 menit</li>
+                                <li>• Master Project: 120 menit</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <a href="../Worksheets/04_Code_Generation_Worksheet.md" 
+                   class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl text-white font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-blue-500/25">
+                    <span class="mr-2">🚀</span>
+                    Mulai Worksheet
+                </a>
+            </div>
+        </div>
+
+        <!-- Slide 13: Final Slide -->
+        <div id="slide13" class="slide max-w-6xl mx-auto px-6">
+            <div class="text-center">
+                <div class="animate-bounce-in">
+                    <div class="text-6xl mb-6">🎉</div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        Selamat!
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                        Anda telah menyelesaikan seluruh kurikulum AI & WordPress!
+                    </p>
+                    <div class="grid md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl p-6 border border-blue-500/30">
+                            <div class="text-2xl mb-3">🧠</div>
+                            <h3 class="font-bold text-white mb-2">AI & LLM</h3>
+                            <p class="text-gray-300 text-sm">Fundamental & prompting</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl p-6 border border-purple-500/30">
+                            <div class="text-2xl mb-3">🎨</div>
+                            <h3 class="font-bold text-white mb-2">Image Generation</h3>
+                            <p class="text-gray-300 text-sm">Visual content creation</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-500/20 to-teal-500/20 rounded-2xl p-6 border border-green-500/30">
+                            <div class="text-2xl mb-3">🎬</div>
+                            <h3 class="font-bold text-white mb-2">Video & Audio</h3>
+                            <p class="text-gray-300 text-sm">Multimedia AI mastery</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl p-6 border border-orange-500/30">
+                            <div class="text-2xl mb-3">💻</div>
+                            <h3 class="font-bold text-white mb-2">Code Generation</h3>
+                            <p class="text-gray-300 text-sm">AI-powered development</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-2xl p-8 border border-blue-500/30 mb-8">
+                        <h3 class="text-2xl font-bold text-white mb-4">🚀 Anda Sekarang Siap Untuk:</h3>
+                        <div class="grid md:grid-cols-2 gap-6 text-left">
+                            <ul class="space-y-2 text-gray-300">
+                                <li>• Mengintegrasikan AI dalam workflow harian</li>
+                                <li>• Membuat konten visual dan multimedia berkualitas</li>
+                                <li>• Mengembangkan aplikasi dengan AI assistance</li>
+                                <li>• Mengoptimalkan produktivitas dengan automation</li>
+                            </ul>
+                            <ul class="space-y-2 text-gray-300">
+                                <li>• Membangun portfolio project yang impressive</li>
+                                <li>• Mengeksplorasi peluang karir di bidang AI</li>
+                                <li>• Terus belajar dan mengikuti perkembangan AI</li>
+                                <li>• Berbagi knowledge dengan komunitas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="../Worksheets/04_Code_Generation_Worksheet.md" 
+                           class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg text-white font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300">
+                            <span class="mr-2">📝</span>
+                            Kerjakan Worksheet Terakhir
+                        </a>
+                        <a href="../README.md" 
+                           class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-600 to-teal-600 rounded-lg text-white font-semibold hover:from-green-700 hover:to-teal-700 transition-all duration-300">
+                            <span class="mr-2">🏠</span>
+                            Kembali ke Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Navigation Controls -->
+    <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50">
+        <div class="flex items-center space-x-4 bg-black/40 backdrop-blur-lg rounded-full px-6 py-3 border border-white/10">
+            <button id="prevBtn" class="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                <span class="mr-2">←</span> Previous
+            </button>
+            <div class="text-white text-sm font-medium">
+                <span id="slideCounter">1 / 13</span>
+            </div>
+            <button id="nextBtn" class="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                Next <span class="ml-2">→</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

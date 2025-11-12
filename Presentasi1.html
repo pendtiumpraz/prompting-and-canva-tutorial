@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 1: Dasar-Dasar Desain & Navigasi Canva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'canva-purple': '#7C3AED',
+                        'canva-blue': '#3B82F6',
+                        'canva-pink': '#EC4899',
+                        'canva-orange': '#F97316',
+                        'canva-green': '#10B981'
+                    },
+                    animation: {
+                        'slide-in-right': 'slideInRight 0.8s ease-out',
+                        'slide-in-left': 'slideInLeft 0.8s ease-out',
+                        'fade-in-up': 'fadeInUp 1s ease-out',
+                        'bounce-in': 'bounceIn 1.2s ease-out',
+                        'pulse-slow': 'pulse 3s infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+        }
+        .design-bg {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+        }
+        .canva-bg {
+            background: linear-gradient(135deg, #2b6cb0 0%, #3182ce 100%);
+        }
+        .practice-bg {
+            background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans overflow-hidden">
+    <div id="presentation" class="h-screen w-screen relative">
+        <!-- Slide 1: Title -->
+        <div class="slide gradient-bg h-full flex items-center justify-center relative" data-slide="1">
+            <div class="text-center animate-fade-in-up">
+                <h1 class="text-6xl font-bold mb-6 text-white drop-shadow-lg">Pertemuan 1</h1>
+                <h2 class="text-4xl font-semibold mb-8 text-yellow-200">Dasar-Dasar Desain & Navigasi Canva</h2>
+                <div class="text-xl text-gray-200 mb-12">
+                    <p class="mb-2">🎨 Pengenalan Desain Grafis</p>
+                    <p class="mb-2">🖥️ Mengenal Interface Canva</p>
+                    <p class="mb-2">✨ Prinsip Desain Dasar</p>
+                    <p>🚀 Praktik Langsung</p>
+                </div>
+                <div class="text-lg text-gray-300">
+                    <p>Durasi: 1,5 jam | Teori: 27 menit | Praktik: 63 menit</p>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>1 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Teori Overview -->
+        <div class="slide design-bg h-full flex items-center justify-center relative hidden" data-slide="2">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">📚 Bagian Teori (27 menit)</h1>
+                <div class="grid grid-cols-3 gap-8">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 animate-slide-in-left" style="animation-delay: 0.2s">
+                        <div class="text-4xl mb-4">🎨</div>
+                        <h3 class="text-2xl font-bold mb-4">Pengenalan Desain Grafis</h3>
+                        <p class="text-lg text-gray-200">10 menit</p>
+                        <ul class="mt-4 text-gray-200 space-y-2">
+                            <li>• Apa itu desain grafis</li>
+                            <li>• Elemen dasar desain</li>
+                            <li>• Contoh desain baik vs buruk</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 animate-slide-in-left" style="animation-delay: 0.4s">
+                        <div class="text-4xl mb-4">🖥️</div>
+                        <h3 class="text-2xl font-bold mb-4">Mengenal Canva</h3>
+                        <p class="text-lg text-gray-200">10 menit</p>
+                        <ul class="mt-4 text-gray-200 space-y-2">
+                            <li>• Sejarah & keunggulan</li>
+                            <li>• Free vs Pro</li>
+                            <li>• Interface dasar</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 animate-slide-in-left" style="animation-delay: 0.6s">
+                        <div class="text-4xl mb-4">⚖️</div>
+                        <h3 class="text-2xl font-bold mb-4">Prinsip Desain</h3>
+                        <p class="text-lg text-gray-200">7 menit</p>
+                        <ul class="mt-4 text-gray-200 space-y-2">
+                            <li>• Keseimbangan & kontras</li>
+                            <li>• White space</li>
+                            <li>• Konsistensi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>2 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Pengenalan Desain Grafis -->
+        <div class="slide design-bg h-full flex items-center justify-center relative hidden" data-slide="3">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">🎨 Pengenalan Desain Grafis</h1>
+                <div class="grid grid-cols-2 gap-12 items-center">
+                    <div class="animate-slide-in-left">
+                        <h2 class="text-3xl font-bold mb-6 text-yellow-200">Apa itu Desain Grafis?</h2>
+                        <p class="text-xl mb-6 text-gray-200 leading-relaxed">
+                            Desain grafis adalah seni komunikasi visual yang menggunakan elemen-elemen seperti warna, bentuk, teks, dan gambar untuk menyampaikan pesan atau informasi.
+                        </p>
+                        <h3 class="text-2xl font-bold mb-4 text-yellow-200">Elemen Dasar:</h3>
+                        <div class="space-y-3 text-lg text-gray-200">
+                            <div class="flex items-center"><span class="w-4 h-4 bg-red-500 rounded-full mr-3"></span>Warna - Menciptakan mood dan emosi</div>
+                            <div class="flex items-center"><span class="w-4 h-4 bg-blue-500 rounded-full mr-3"></span>Bentuk - Struktur dan komposisi</div>
+                            <div class="flex items-center"><span class="w-4 h-4 bg-green-500 rounded-full mr-3"></span>Teks - Komunikasi verbal</div>
+                            <div class="flex items-center"><span class="w-4 h-4 bg-purple-500 rounded-full mr-3"></span>Gambar - Visual storytelling</div>
+                        </div>
+                    </div>
+                    <div class="animate-slide-in-right">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold mb-6 text-center text-yellow-200">Desain Baik vs Buruk</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-green-500/30 rounded-lg p-4 text-center">
+                                    <h4 class="font-bold text-green-200 mb-2">✅ Desain Baik</h4>
+                                    <ul class="text-sm text-gray-200 space-y-1">
+                                        <li>• Jelas & mudah dibaca</li>
+                                        <li>• Konsisten</li>
+                                        <li>• Seimbang</li>
+                                        <li>• Menarik perhatian</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-red-500/30 rounded-lg p-4 text-center">
+                                    <h4 class="font-bold text-red-200 mb-2">❌ Desain Buruk</h4>
+                                    <ul class="text-sm text-gray-200 space-y-1">
+                                        <li>• Sulit dibaca</li>
+                                        <li>• Tidak konsisten</li>
+                                        <li>• Berantakan</li>
+                                        <li>• Membingungkan</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>3 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mengenal Canva -->
+        <div class="slide canva-bg h-full flex items-center justify-center relative hidden" data-slide="4">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">🖥️ Mengenal Canva</h1>
+                <div class="grid grid-cols-2 gap-12 items-center">
+                    <div class="animate-slide-in-left">
+                        <h2 class="text-3xl font-bold mb-6 text-yellow-200">Sejarah & Keunggulan</h2>
+                        <div class="space-y-4 text-lg text-gray-200">
+                            <p>📅 <strong>Didirikan:</strong> 2012 oleh Melanie Perkins</p>
+                            <p>🌍 <strong>Pengguna:</strong> 100+ juta di seluruh dunia</p>
+                            <p>🎯 <strong>Misi:</strong> Democratizing design untuk semua</p>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 mt-8 text-yellow-200">Mengapa Canva?</h3>
+                        <div class="space-y-3 text-lg text-gray-200">
+                            <div class="flex items-center"><span class="text-green-400 mr-3">✓</span>Mudah digunakan (drag & drop)</div>
+                            <div class="flex items-center"><span class="text-green-400 mr-3">✓</span>Template siap pakai</div>
+                            <div class="flex items-center"><span class="text-green-400 mr-3">✓</span>Kolaborasi real-time</div>
+                            <div class="flex items-center"><span class="text-green-400 mr-3">✓</span>AI-powered tools</div>
+                        </div>
+                    </div>
+                    <div class="animate-slide-in-right">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold mb-6 text-center text-yellow-200">Free vs Pro</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-blue-500/30 rounded-lg p-4">
+                                    <h4 class="font-bold text-blue-200 mb-3 text-center">🆓 Canva Free</h4>
+                                    <ul class="text-sm text-gray-200 space-y-2">
+                                        <li>• 250,000+ template gratis</li>
+                                        <li>• 100+ design types</li>
+                                        <li>• 5GB cloud storage</li>
+                                        <li>• Basic photo editor</li>
+                                        <li>• 2 folder organizer</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-purple-500/30 rounded-lg p-4">
+                                    <h4 class="font-bold text-purple-200 mb-3 text-center">⭐ Canva Pro</h4>
+                                    <ul class="text-sm text-gray-200 space-y-2">
+                                        <li>• 610,000+ template premium</li>
+                                        <li>• 100GB cloud storage</li>
+                                        <li>• Magic Resize</li>
+                                        <li>• Background Remover</li>
+                                        <li>• Brand Kit</li>
+                                        <li>• Advanced AI tools</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>4 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Interface Canva -->
+        <div class="slide canva-bg h-full flex items-center justify-center relative hidden" data-slide="5">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">🖥️ Interface & Navigasi Canva</h1>
+                <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 animate-fade-in-up">
+                    <div class="grid grid-cols-3 gap-8 mb-8">
+                        <div class="text-center">
+                            <div class="bg-blue-500 rounded-lg p-6 mb-4 mx-auto w-20 h-20 flex items-center justify-center text-3xl">📊</div>
+                            <h3 class="text-xl font-bold mb-2 text-yellow-200">Dashboard</h3>
+                            <p class="text-gray-200">Home, recent designs, templates populer</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-green-500 rounded-lg p-6 mb-4 mx-auto w-20 h-20 flex items-center justify-center text-3xl">🎨</div>
+                            <h3 class="text-xl font-bold mb-2 text-yellow-200">Design Editor</h3>
+                            <p class="text-gray-200">Canvas, toolbar, elements panel</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-purple-500 rounded-lg p-6 mb-4 mx-auto w-20 h-20 flex items-center justify-center text-3xl">📁</div>
+                            <h3 class="text-xl font-bold mb-2 text-yellow-200">Library</h3>
+                            <p class="text-gray-200">Templates, photos, elements, uploads</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-200">Panel Kiri (Elements)</h3>
+                            <ul class="space-y-2 text-gray-200">
+                                <li>• 📝 Text - Heading, subheading, body text</li>
+                                <li>• 🖼️ Photos - Stock photos & uploads</li>
+                                <li>• 🎭 Graphics - Icons, illustrations, stickers</li>
+                                <li>• 📊 Charts - Graphs, diagrams, infographics</li>
+                                <li>• 🎵 Audio - Music & sound effects</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-200">Panel Kanan (Properties)</h3>
+                            <ul class="space-y-2 text-gray-200">
+                                <li>• 🎨 Colors - Color picker & palettes</li>
+                                <li>• 📝 Fonts - Typography options</li>
+                                <li>• 📐 Position - Alignment & spacing</li>
+                                <li>• ✨ Effects - Shadows, transparency</li>
+                                <li>• 🔄 Animation - Motion effects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>5 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Prinsip Desain -->
+        <div class="slide design-bg h-full flex items-center justify-center relative hidden" data-slide="6">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">⚖️ Prinsip Desain Dasar</h1>
+                <div class="grid grid-cols-3 gap-8">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 animate-slide-in-left" style="animation-delay: 0.2s">
+                        <div class="text-center mb-6">
+                            <div class="text-6xl mb-4">⚖️</div>
+                            <h3 class="text-2xl font-bold text-yellow-200">Keseimbangan</h3>
+                        </div>
+                        <ul class="space-y-3 text-gray-200">
+                            <li>• <strong>Simetris:</strong> Elemen sama di kedua sisi</li>
+                            <li>• <strong>Asimetris:</strong> Berbeda tapi tetap seimbang</li>
+                            <li>• <strong>Visual weight:</strong> Ukuran, warna, posisi</li>
+                        </ul>
+                        <div class="mt-6 p-4 bg-blue-500/30 rounded-lg">
+                            <p class="text-sm text-center text-blue-200">💡 Tip: Bayangkan timbangan - kedua sisi harus seimbang</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 animate-slide-in-left" style="animation-delay: 0.4s">
+                        <div class="text-center mb-6">
+                            <div class="text-6xl mb-4">🌓</div>
+                            <h3 class="text-2xl font-bold text-yellow-200">Kontras</h3>
+                        </div>
+                        <ul class="space-y-3 text-gray-200">
+                            <li>• <strong>Warna:</strong> Terang vs gelap</li>
+                            <li>• <strong>Ukuran:</strong> Besar vs kecil</li>
+                            <li>• <strong>Font:</strong> Bold vs regular</li>
+                        </ul>
+                        <div class="mt-6 p-4 bg-purple-500/30 rounded-lg">
+                            <p class="text-sm text-center text-purple-200">💡 Tip: Kontras membantu hierarki dan readability</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 animate-slide-in-left" style="animation-delay: 0.6s">
+                        <div class="text-center mb-6">
+                            <div class="text-6xl mb-4">⭕</div>
+                            <h3 class="text-2xl font-bold text-yellow-200">White Space</h3>
+                        </div>
+                        <ul class="space-y-3 text-gray-200">
+                            <li>• <strong>Breathing room:</strong> Ruang kosong penting</li>
+                            <li>• <strong>Focus:</strong> Mengarahkan perhatian</li>
+                            <li>• <strong>Elegance:</strong> Terlihat profesional</li>
+                        </ul>
+                        <div class="mt-6 p-4 bg-green-500/30 rounded-lg">
+                            <p class="text-sm text-center text-green-200">💡 Tip: Jangan takut ruang kosong - less is more!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center animate-fade-in-up" style="animation-delay: 0.8s">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 inline-block">
+                        <h3 class="text-2xl font-bold mb-4 text-yellow-200">🎯 Konsistensi</h3>
+                        <p class="text-lg text-gray-200">Gunakan font, warna, dan spacing yang sama di seluruh desain untuk menciptakan unity dan profesionalisme</p>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>6 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Praktik Overview -->
+        <div class="slide practice-bg h-full flex items-center justify-center relative hidden" data-slide="7">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">🚀 Bagian Praktik (63 menit)</h1>
+                <div class="grid grid-cols-3 gap-8">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 animate-slide-in-left" style="animation-delay: 0.2s">
+                        <div class="text-4xl mb-4 text-center">⚙️</div>
+                        <h3 class="text-2xl font-bold mb-4 text-center">Setup & Eksplorasi</h3>
+                        <p class="text-lg text-gray-200 text-center mb-4">15 menit</p>
+                        <ul class="text-gray-200 space-y-2">
+                            <li>• Membuat akun Canva</li>
+                            <li>• Tour interface lengkap</li>
+                            <li>• Mengatur profil</li>
+                            <li>• Eksplorasi dashboard</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 animate-slide-in-left" style="animation-delay: 0.4s">
+                        <div class="text-4xl mb-4 text-center">📱</div>
+                        <h3 class="text-2xl font-bold mb-4 text-center">Instagram Story</h3>
+                        <p class="text-lg text-gray-200 text-center mb-4">25 menit</p>
+                        <ul class="text-gray-200 space-y-2">
+                            <li>• Pilih template story</li>
+                            <li>• Edit teks personal</li>
+                            <li>• Ubah warna & font</li>
+                            <li>• Upload foto pribadi</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 animate-slide-in-left" style="animation-delay: 0.6s">
+                        <div class="text-4xl mb-4 text-center">🎯</div>
+                        <h3 class="text-2xl font-bold mb-4 text-center">Poster Motivasi</h3>
+                        <p class="text-lg text-gray-200 text-center mb-4">23 menit</p>
+                        <ul class="text-gray-200 space-y-2">
+                            <li>• Mulai dari template kosong</li>
+                            <li>• Tambah background</li>
+                            <li>• Buat teks motivasi</li>
+                            <li>• Export & save</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-12 text-center animate-fade-in-up" style="animation-delay: 0.8s">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 inline-block">
+                        <h3 class="text-2xl font-bold mb-4 text-yellow-200">🛠️ Tools yang Dipelajari</h3>
+                        <div class="grid grid-cols-3 gap-6 text-gray-200">
+                            <div>• Dashboard navigation<br>• Template selection</div>
+                            <div>• Text editing<br>• Color picker</div>
+                            <div>• Photo upload<br>• Basic shapes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>7 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Setup & Eksplorasi -->
+        <div class="slide practice-bg h-full flex items-center justify-center relative hidden" data-slide="8">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">⚙️ Setup Akun & Eksplorasi (15 menit)</h1>
+                <div class="grid grid-cols-2 gap-12 items-center">
+                    <div class="animate-slide-in-left">
+                        <h2 class="text-3xl font-bold mb-6 text-yellow-200">Langkah-langkah Setup:</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 font-bold">1</span>
+                                <div>
+                                    <h3 class="font-bold text-white">Buka canva.com</h3>
+                                    <p class="text-gray-200">Klik "Sign up" untuk membuat akun baru</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <span class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 font-bold">2</span>
+                                <div>
+                                    <h3 class="font-bold text-white">Daftar dengan email</h3>
+                                    <p class="text-gray-200">Atau gunakan Google/Facebook account</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 font-bold">3</span>
+                                <div>
+                                    <h3 class="font-bold text-white">Lengkapi profil</h3>
+                                    <p class="text-gray-200">Nama, foto profil, preferensi desain</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <span class="bg-orange-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 font-bold">4</span>
+                                <div>
+                                    <h3 class="font-bold text-white">Tour interface</h3>
+                                    <p class="text-gray-200">Jelajahi dashboard, template, dan tools</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-slide-in-right">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold mb-6 text-center text-yellow-200">🎯 Tujuan Eksplorasi</h3>
+                            <div class="space-y-4 text-gray-200">
+                                <div class="flex items-start">
+                                    <span class="text-green-400 mr-3 mt-1">✓</span>
+                                    <div>
+                                        <h4 class="font-bold">Familiarisasi Interface</h4>
+                                        <p class="text-sm">Mengenal layout dan navigasi dasar</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-green-400 mr-3 mt-1">✓</span>
+                                    <div>
+                                        <h4 class="font-bold">Eksplorasi Template</h4>
+                                        <p class="text-sm">Melihat berbagai kategori dan style</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-green-400 mr-3 mt-1">✓</span>
+                                    <div>
+                                        <h4 class="font-bold">Memahami Tools</h4>
+                                        <p class="text-sm">Lokasi dan fungsi basic tools</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="text-green-400 mr-3 mt-1">✓</span>
+                                    <div>
+                                        <h4 class="font-bold">Setup Workspace</h4>
+                                        <p class="text-sm">Mengatur preferensi dan folder</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 p-4 bg-blue-500/30 rounded-lg">
+                                <p class="text-sm text-center text-blue-200">💡 Tip: Jangan ragu untuk mengklik dan eksplorasi - Canva sangat user-friendly!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>8 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Proyek Instagram Story -->
+        <div class="slide practice-bg h-full flex items-center justify-center relative hidden" data-slide="9">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">📱 Proyek 1: Instagram Story Pribadi (25 menit)</h1>
+                <div class="grid grid-cols-2 gap-12">
+                    <div class="animate-slide-in-left">
+                        <h2 class="text-3xl font-bold mb-6 text-yellow-200">Step-by-Step:</h2>
+                        <div class="space-y-4">
+                            <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <h3 class="font-bold text-white mb-2">1. Pilih Template (5 menit)</h3>
+                                <ul class="text-gray-200 text-sm space-y-1">
+                                    <li>• Klik "Create a design" → "Instagram Story"</li>
+                                    <li>• Browse template kategori "Personal" atau "Lifestyle"</li>
+                                    <li>• Pilih yang sesuai personality</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <h3 class="font-bold text-white mb-2">2. Edit Teks (8 menit)</h3>
+                                <ul class="text-gray-200 text-sm space-y-1">
+                                    <li>• Double-click pada teks untuk edit</li>
+                                    <li>• Ganti dengan informasi pribadi</li>
+                                    <li>• Coba berbagai font dari panel kanan</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <h3 class="font-bold text-white mb-2">3. Ubah Warna (7 menit)</h3>
+                                <ul class="text-gray-200 text-sm space-y-1">
+                                    <li>• Klik elemen → Color picker</li>
+                                    <li>• Eksperimen dengan color palette</li>
+                                    <li>• Pastikan kontras yang baik</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <h3 class="font-bold text-white mb-2">4. Upload Foto (5 menit)</h3>
+                                <ul class="text-gray-200 text-sm space-y-1">
+                                    <li>• Klik "Uploads" → "Upload media"</li>
+                                    <li>• Pilih foto pribadi yang sesuai</li>
+                                    <li>• Drag ke canvas dan resize</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-slide-in-right">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold mb-6 text-center text-yellow-200">💡 Tips & Tricks</h3>
+                            <div class="space-y-4 text-gray-200">
+                                <div class="border-l-4 border-blue-400 pl-4">
+                                    <h4 class="font-bold text-blue-200">Font Pairing</h4>
+                                    <p class="text-sm">Kombinasikan max 2-3 font. Gunakan bold untuk heading, regular untuk body text.</p>
+                                </div>
+                                <div class="border-l-4 border-green-400 pl-4">
+                                    <h4 class="font-bold text-green-200">Color Harmony</h4>
+                                    <p class="text-sm">Gunakan color wheel atau preset palette untuk kombinasi yang harmonis.</p>
+                                </div>
+                                <div class="border-l-4 border-purple-400 pl-4">
+                                    <h4 class="font-bold text-purple-200">Photo Quality</h4>
+                                    <p class="text-sm">Pilih foto dengan resolusi tinggi dan pencahayaan yang baik.</p>
+                                </div>
+                                <div class="border-l-4 border-orange-400 pl-4">
+                                    <h4 class="font-bold text-orange-200">Branding</h4>
+                                    <p class="text-sm">Konsisten dengan style personal - warna, font, dan mood yang sama.</p>
+                                </div>
+                            </div>
+                            <div class="mt-6 p-4 bg-gradient-to-r from-pink-500/30 to-purple-500/30 rounded-lg">
+                                <p class="text-sm text-center font-bold">🎯 Goal: Membuat story yang reflect personality dan mudah dibaca!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>9 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Proyek Poster Motivasi -->
+        <div class="slide practice-bg h-full flex items-center justify-center relative hidden" data-slide="10">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">🎯 Proyek 2: Poster Motivasi Sederhana (23 menit)</h1>
+                <div class="grid grid-cols-2 gap-12">
+                    <div class="animate-slide-in-left">
+                        <h2 class="text-3xl font-bold mb-6 text-yellow-200">Langkah Pembuatan:</h2>
+                        <div class="space-y-4">
+                            <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <h3 class="font-bold text-white mb-2">1. Mulai dari Kosong (3 menit)</h3>
+                                <ul class="text-gray-200 text-sm space-y-1">
+                                    <li>• Create design → Custom size (A4 atau Instagram Post)</li>
+                                    <li>• Mulai dengan canvas putih bersih</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <h3 class="font-bold text-white mb-2">2. Tambah Background (5 menit)</h3>
+                                <ul class="text-gray-200 text-sm space-y-1">
+                                    <li>• Elements → Background atau Gradient</li>
+                                    <li>• Pilih warna yang sesuai mood motivasi</li>
+                                    <li>• Coba pattern atau texture subtle</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <h3 class="font-bold text-white mb-2">3. Buat Teks Motivasi (10 menit)</h3>
+                                <ul class="text-gray-200 text-sm space-y-1">
+                                    <li>• Text → Add heading untuk quote utama</li>
+                                    <li>• Pilih font yang bold dan impactful</li>
+                                    <li>• Atur hierarchy: quote besar, author kecil</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                                <h3 class="font-bold text-white mb-2">4. Finishing Touch (5 menit)</h3>
+                                <ul class="text-gray-200 text-sm space-y-1">
+                                    <li>• Tambah elemen dekoratif (shapes, icons)</li>
+                                    <li>• Adjust spacing dan alignment</li>
+                                    <li>• Download → PNG atau PDF</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-slide-in-right">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold mb-6 text-center text-yellow-200">🎨 Design Guidelines</h3>
+                            <div class="space-y-4">
+                                <div class="bg-gradient-to-r from-blue-500/30 to-cyan-500/30 rounded-lg p-4">
+                                    <h4 class="font-bold text-blue-200 mb-2">Quote Ideas:</h4>
+                                    <ul class="text-sm text-gray-200 space-y-1">
+                                        <li>• "Dream big, start small, act now"</li>
+                                        <li>• "Progress, not perfection"</li>
+                                        <li>• "Believe you can and you're halfway there"</li>
+                                        <li>• "Your only limit is your mind"</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-gradient-to-r from-green-500/30 to-emerald-500/30 rounded-lg p-4">
+                                    <h4 class="font-bold text-green-200 mb-2">Color Psychology:</h4>
+                                    <ul class="text-sm text-gray-200 space-y-1">
+                                        <li>• 🔵 Biru: Trust, calm, professional</li>
+                                        <li>• 🟢 Hijau: Growth, harmony, fresh</li>
+                                        <li>• 🟡 Kuning: Energy, optimism, creative</li>
+                                        <li>• 🟠 Orange: Enthusiasm, warmth, confidence</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-gradient-to-r from-purple-500/30 to-pink-500/30 rounded-lg p-4">
+                                    <h4 class="font-bold text-purple-200 mb-2">Typography Tips:</h4>
+                                    <ul class="text-sm text-gray-200 space-y-1">
+                                        <li>• Sans-serif untuk modern look</li>
+                                        <li>• Serif untuk elegant & classic</li>
+                                        <li>• Script untuk personal touch</li>
+                                        <li>• Bold weight untuk impact</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>10 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Tools Summary -->
+        <div class="slide gradient-bg h-full flex items-center justify-center relative hidden" data-slide="11">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">🛠️ Tools yang Telah Dipelajari</h1>
+                <div class="grid grid-cols-2 gap-12">
+                    <div class="animate-slide-in-left">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8">
+                            <h2 class="text-3xl font-bold mb-6 text-yellow-200 text-center">Basic Navigation</h2>
+                            <div class="space-y-4 text-gray-200">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-4">📊</span>
+                                    <div>
+                                        <h3 class="font-bold">Dashboard Navigation</h3>
+                                        <p class="text-sm">Home, recent designs, folders</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-4">🎨</span>
+                                    <div>
+                                        <h3 class="font-bold">Template Selection</h3>
+                                        <p class="text-sm">Browse, filter, preview templates</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-4">📝</span>
+                                    <div>
+                                        <h3 class="font-bold">Text Editing</h3>
+                                        <p class="text-sm">Add, edit, format text elements</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-slide-in-right">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8">
+                            <h2 class="text-3xl font-bold mb-6 text-yellow-200 text-center">Design Tools</h2>
+                            <div class="space-y-4 text-gray-200">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-4">🎨</span>
+                                    <div>
+                                        <h3 class="font-bold">Color Picker</h3>
+                                        <p class="text-sm">Custom colors, palettes, gradients</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-4">📷</span>
+                                    <div>
+                                        <h3 class="font-bold">Photo Upload</h3>
+                                        <p class="text-sm">Upload, resize, position images</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-4">🔷</span>
+                                    <div>
+                                        <h3 class="font-bold">Basic Shapes</h3>
+                                        <p class="text-sm">Rectangles, circles, lines, arrows</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center animate-fade-in-up" style="animation-delay: 0.6s">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 inline-block">
+                        <h2 class="text-3xl font-bold mb-6 text-yellow-200">🎯 Key Achievements</h2>
+                        <div class="grid grid-cols-3 gap-8 text-gray-200">
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">✅</div>
+                                <h3 class="font-bold">Account Setup</h3>
+                                <p class="text-sm">Canva account ready to use</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">📱</div>
+                                <h3 class="font-bold">First Design</h3>
+                                <p class="text-sm">Personal Instagram Story</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">🎯</div>
+                                <h3 class="font-bold">From Scratch</h3>
+                                <p class="text-sm">Motivational poster design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>11 / 12</p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Next Steps -->
+        <div class="slide gradient-bg h-full flex items-center justify-center relative hidden" data-slide="12">
+            <div class="max-w-6xl mx-auto px-8">
+                <h1 class="text-5xl font-bold mb-12 text-center text-white animate-bounce-in">🚀 Next Steps & Preview</h1>
+                <div class="grid grid-cols-2 gap-12">
+                    <div class="animate-slide-in-left">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8">
+                            <h2 class="text-3xl font-bold mb-6 text-yellow-200">Pertemuan Selanjutnya</h2>
+                            <div class="space-y-4 text-gray-200">
+                                <div class="border-l-4 border-blue-400 pl-4">
+                                    <h3 class="font-bold text-blue-200">Pertemuan 2: Typography & Visual Elements</h3>
+                                    <p class="text-sm">Font pairing, hierarchy, icons, color theory</p>
+                                </div>
+                                <div class="border-l-4 border-green-400 pl-4">
+                                    <h3 class="font-bold text-green-200">Pertemuan 3: AI Tools & Advanced Features</h3>
+                                    <p class="text-sm">Magic Design, Magic Write, background removal</p>
+                                </div>
+                                <div class="border-l-4 border-purple-400 pl-4">
+                                    <h3 class="font-bold text-purple-200">Pertemuan 4: Video & Portfolio Building</h3>
+                                    <p class="text-sm">Animation, video creation, portfolio showcase</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-slide-in-right">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8">
+                            <h2 class="text-3xl font-bold mb-6 text-yellow-200">Homework & Practice</h2>
+                            <div class="space-y-4 text-gray-200">
+                                <div class="bg-blue-500/30 rounded-lg p-4">
+                                    <h3 class="font-bold mb-2">📝 Assignment</h3>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• Buat 3 Instagram Story dengan tema berbeda</li>
+                                        <li>• Eksperimen dengan 5 template poster</li>
+                                        <li>• Upload foto pribadi dan organize di folder</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-green-500/30 rounded-lg p-4">
+                                    <h3 class="font-bold mb-2">🎯 Goals</h3>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• Familiar dengan basic navigation</li>
+                                        <li>• Confident dalam text editing</li>
+                                        <li>• Understand color & font basics</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-purple-500/30 rounded-lg p-4">
+                                    <h3 class="font-bold mb-2">💡 Tips</h3>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• Practice makes perfect!</li>
+                                        <li>• Save your favorite templates</li>
+                                        <li>• Explore different design styles</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center animate-fade-in-up" style="animation-delay: 0.6s">
+                    <div class="bg-gradient-to-r from-pink-500/30 to-purple-500/30 rounded-2xl p-6 inline-block">
+                        <h2 class="text-2xl font-bold mb-4 text-white">🎉 Selamat! Anda telah menyelesaikan Pertemuan 1</h2>
+                        <p class="text-lg text-gray-200">Dari zero knowledge menjadi Canva beginner dalam 90 menit!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-gray-300">
+                <p>12 / 12</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="fixed bottom-8 left-8 flex space-x-4 z-50">
+        <button id="prevBtn" class="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full hover:bg-white/30 transition-all duration-300 flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed">
+            <span>←</span>
+            <span>Previous</span>
+        </button>
+        <button id="nextBtn" class="bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full hover:bg-white/30 transition-all duration-300 flex items-center space-x-2">
+            <span>Next</span>
+            <span>→</span>
+        </button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-black/20 z-50">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-yellow-400 to-pink-500 transition-all duration-500" style="width: 8.33%"></div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 12;
+        
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const progressBar = document.getElementById('progressBar');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Hide all slides
+            slides.forEach(slide => slide.classList.add('hidden'));
+            
+            // Show current slide
+            const currentSlideElement = document.querySelector(`[data-slide="${n}"]`);
+            if (currentSlideElement) {
+                currentSlideElement.classList.remove('hidden');
+            }
+            
+            // Update progress bar
+            const progress = (n / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+            
+            // Update navigation buttons
+            prevBtn.disabled = n === 1;
+            nextBtn.disabled = n === totalSlides;
+            
+            // Update button text for last slide
+            if (n === totalSlides) {
+                nextBtn.innerHTML = '<span>Finish</span><span>🎉</span>';
+            } else {
+                nextBtn.innerHTML = '<span>Next</span><span>→</span>';
+            }
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+        
+        // Event listeners
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+        
+        // Initialize
+        showSlide(currentSlide);
+        
+        // Auto-hide cursor after inactivity
+        let cursorTimeout;
+        function hideCursor() {
+            document.body.style.cursor = 'none';
+        }
+        function showCursor() {
+            document.body.style.cursor = 'default';
+            clearTimeout(cursorTimeout);
+            cursorTimeout = setTimeout(hideCursor, 3000);
+        }
+        document.addEventListener('mousemove', showCursor);
+        showCursor();
+    </script>
+</body>
+</html>

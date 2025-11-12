@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pembelajaran Prompt Engineering & AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-cyan: #00fff2;
+            --neon-pink: #ff00ff;
+            --neon-blue: #0066ff;
+            --neon-purple: #8000ff;
+            --dark-bg: #0a0a0f;
+            --darker-bg: #050508;
+            --card-bg: rgba(15, 15, 25, 0.85);
+            --card-border: rgba(0, 255, 242, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --text-glow: #00fff2;
+            --shadow-neon: 0 0 20px rgba(0, 255, 242, 0.3);
+            --shadow-neon-hover: 0 0 40px rgba(0, 255, 242, 0.6);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(0deg, rgba(0, 255, 242, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 242, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 102, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(128, 0, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 242, 0.5));
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 255, 242, 0.5)); }
+            50% { filter: drop-shadow(0 0 30px rgba(0, 255, 242, 0.8)); }
+        }
+
+        header p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-weight: 400;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+
+        .stats-bar {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--card-border);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            animation: fadeIn 1s ease-out 0.3s both;
+            box-shadow: var(--shadow-neon);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 242, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .stat-item {
+            text-align: center;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 255, 242, 0.5);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .module-card {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: var(--shadow-neon);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out both;
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+        }
+
+        .module-card:nth-child(1) { animation-delay: 0.1s; }
+        .module-card:nth-child(2) { animation-delay: 0.2s; }
+        .module-card:nth-child(3) { animation-delay: 0.3s; }
+        .module-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .module-card:nth-child(1)::before { 
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+        .module-card:nth-child(2)::before { 
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+        .module-card:nth-child(3)::before { 
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        .module-card:nth-child(4)::before { 
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-neon-hover);
+            border-color: var(--neon-cyan);
+        }
+
+        .module-card:hover::before {
+            height: 100%;
+            opacity: 0.08;
+        }
+
+        .module-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 242, 0.6));
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .module-number {
+            font-family: 'Orbitron', sans-serif;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 4rem;
+            font-weight: 900;
+            opacity: 0.05;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .module-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            line-height: 1.3;
+            letter-spacing: 1px;
+        }
+
+        .module-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .module-topics {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .module-topics li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .module-topics li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        .module-duration {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(0, 255, 242, 0.1);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(0, 255, 242, 0.3);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+            color: var(--dark-bg);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 242, 0.4);
+            border: 2px solid var(--neon-cyan);
+            cursor: pointer;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 255, 242, 0.6);
+        }
+
+        .additional-resources {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow-neon);
+            margin-top: 40px;
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+            backdrop-filter: blur(20px);
+        }
+
+        .additional-resources h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0, 255, 242, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            background: rgba(0, 255, 242, 0.1);
+            border-color: var(--neon-cyan);
+            transform: translateX(5px);
+            box-shadow: 0 0 15px rgba(0, 255, 242, 0.3);
+        }
+
+        .resource-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .resource-text h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .resource-text p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            margin-top: 60px;
+            animation: fadeIn 1s ease-out 0.8s both;
+            position: relative;
+        }
+
+        footer p {
+            font-size: 1rem;
+        }
+
+        footer p:first-child {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .module-card {
+                padding: 25px;
+            }
+
+            .stats-bar {
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .additional-resources {
+                padding: 25px;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideInUp 0.4s ease-out;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-neon-hover);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        .modal-content h3 {
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .modal-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .modal-content ul {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .modal-content li {
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .modal-content strong {
+            color: var(--text-primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-secondary {
+            padding: 12px 28px;
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--neon-cyan);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px rgba(0, 255, 242, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Portal Pembelajaran Canva Design</h1>
+            <p>Kuasai desain grafis profesional dengan Canva untuk semua kebutuhan kreatif Anda</p>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Modul Lengkap</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3-4</span>
+                    <span class="stat-label">Jam Pembelajaran</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Templates</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">70%</span>
+                    <span class="stat-label">Praktik</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="modules-grid">
+            <!-- Module 1: Dasar-Dasar Desain & Navigasi Canva -->
+            <div class="module-card">
+                <span class="module-number">01</span>
+                <span class="module-icon">🎨</span>
+                <span class="module-duration">⏱️ 1.5 jam</span>
+                <h2 class="module-title">Dasar-Dasar Desain & Navigasi Canva</h2>
+                <p class="module-description">Pengenalan desain grafis dan interface Canva untuk pemula</p>
+                <ul class="module-topics">
+                    <li>Pengenalan Desain Grafis</li>
+                    <li>Mengenal Interface Canva</li>
+                    <li>Prinsip Desain Dasar</li>
+                    <li>Praktik Instagram Story & Poster</li>
+                </ul>
+                <a href="Presentasi1.html" class="btn-primary" style="text-decoration: none;">Mulai Belajar →</a>
+            </div>
+
+            <!-- Module 2: Typography & Visual Elements -->
+            <div class="module-card">
+                <span class="module-number">02</span>
+                <span class="module-icon">✍️</span>
+                <span class="module-duration">⏱️ 1.5 jam</span>
+                <h2 class="module-title">Typography & Visual Elements</h2>
+                <p class="module-description">Master typography dan elemen visual untuk desain yang menarik</p>
+                <ul class="module-topics">
+                    <li>Typography Fundamentals</li>
+                    <li>Font Pairing & Hierarchy</li>
+                    <li>Visual Elements & Komposisi</li>
+                    <li>YouTube Thumbnail & Infografik</li>
+                </ul>
+                <a href="Presentasi2.html" class="btn-primary" style="text-decoration: none;">Mulai Belajar →</a>
+            </div>
+
+            <!-- Module 3: Branding & Marketing Materials -->
+            <div class="module-card">
+                <span class="module-number">03</span>
+                <span class="module-icon">🎯</span>
+                <span class="module-duration">⏱️ 1.5 jam</span>
+                <h2 class="module-title">Branding & Marketing Materials</h2>
+                <p class="module-description">Buat brand identity dan material marketing profesional</p>
+                <ul class="module-topics">
+                    <li>Brand Identity Basics</li>
+                    <li>Logo Design & Style Guide</li>
+                    <li>Marketing Materials</li>
+                    <li>Social Media Content</li>
+                </ul>
+                <a href="Presentasi3.html" class="btn-primary" style="text-decoration: none;">Mulai Belajar →</a>
+            </div>
+
+            <!-- Module 4: Advanced Techniques & Portfolio -->
+            <div class="module-card">
+                <span class="module-number">04</span>
+                <span class="module-icon">🚀</span>
+                <span class="module-duration">⏱️ 1.5 jam</span>
+                <h2 class="module-title">Advanced Techniques & Portfolio</h2>
+                <p class="module-description">Teknik advanced dan membangun portfolio desain profesional</p>
+                <ul class="module-topics">
+                    <li>Advanced Canva Features</li>
+                    <li>Animation & Video Editing</li>
+                    <li>Design Systems & Templates</li>
+                    <li>Portfolio Building</li>
+                </ul>
+                <a href="Presentasi4.html" class="btn-primary" style="text-decoration: none;">Mulai Belajar →</a>
+            </div>
+        </div>
+
+        <div class="additional-resources">
+            <h2>📚 Sumber Daya Tambahan</h2>
+            <div class="resources-grid">
+                <a href="ai-portal/index.html" class="resource-link" target="_blank">
+                    <span class="resource-icon">🛠️</span>
+                    <div class="resource-text">
+                        <h3>AI Tools Portal</h3>
+                        <p>Katalog lengkap AI tools</p>
+                    </div>
+                </a>
+                <a href="Worksheets/" class="resource-link">
+                    <span class="resource-icon">📝</span>
+                    <div class="resource-text">
+                        <h3>Worksheets</h3>
+                        <p>Latihan praktik mandiri</p>
+                    </div>
+                </a>
+                <a href="LIST AI/" class="resource-link">
+                    <span class="resource-icon">📋</span>
+                    <div class="resource-text">
+                        <h3>AI Tools List</h3>
+                        <p>Daftar tools berdasarkan kategori</p>
+                    </div>
+                </a>
+                <a href="Kurikulum_Canva.md" class="resource-link">
+                    <span class="resource-icon">🎓</span>
+                    <div class="resource-text">
+                        <h3>Kurikulum Lengkap</h3>
+                        <p>Panduan pembelajaran terstruktur</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Mulai dari Modul 1 dan ikuti secara berurutan untuk hasil pembelajaran optimal</p>
+            <p style="margin-top: 20px; opacity: 0.8;">© 2025 - Kurikulum AI & Prompt Engineering</p>
+        </footer>
+    </div>
+
+    <!-- Modals for each module -->
+    <div id="module1" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('module1')">&times;</span>
+            <h2>💬 AI & LLM Fundamentals</h2>
+            <p><strong>Durasi:</strong> 30 menit | <strong>Level:</strong> Pemula</p>
+            
+            <h3 style="margin-top: 25px; color: var(--text-dark);">Apa yang akan Anda pelajari:</h3>
+            <ul>
+                <li><strong>Definisi AI dan LLM:</strong> Memahami konsep dasar kecerdasan buatan dan Large Language Models</li>
+                <li><strong>Text Generation:</strong> Cara AI menghasilkan konten berkualitas tinggi untuk berbagai keperluan</li>
+                <li><strong>AI Tools Gratis:</strong> 10+ platform AI terbaik yang bisa digunakan gratis (Claude, ChatGPT, Gemini, dll)</li>
+                <li><strong>Prompt Engineering:</strong> Teknik CLEAR untuk berkomunikasi efektif dengan AI</li>
+                <li><strong>Praktik Langsung:</strong> Membuat konten marketing, artikel, dan copy yang persuasif</li>
+            </ul>
+
+            <h3 style="margin-top: 25px; color: var(--text-dark);">Manfaat Instan:</h3>
+            <ul>
+                <li>⚡ Produktivitas 10x lebih tinggi dalam membuat konten</li>
+                <li>💰 Hemat biaya copywriter profesional</li>
+                <li>🎯 Konten berkualitas dengan tone konsisten</li>
+                <li>🌍 Kemampuan menghasilkan konten multilingual</li>
+            </ul>
+
+            <div class="modal-actions">
+                <a href="Presentasi1.html" class="btn-primary">Mulai Pembelajaran</a>
+                <button class="btn-secondary" onclick="closeModal('module1')">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="module2" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('module2')">&times;</span>
+            <h2>🎨 AI Image Generation</h2>
+            <p><strong>Durasi:</strong> 30 menit | <strong>Level:</strong> Pemula-Menengah</p>
+            
+            <h3 style="margin-top: 25px;">Apa yang akan Anda pelajari:</h3>
+            <ul>
+                <li><strong>Image AI Basics:</strong> Cara kerja AI dalam menghasilkan gambar dari teks</li>
+                <li><strong>Platform Populer:</strong> ChatGPT DALL-E, Gemini, Civitai, SeaArt, Midjourney</li>
+                <li><strong>Prompt Templates:</strong> Formula DESCRIBE untuk hasil gambar optimal</li>
+                <li><strong>Advanced Techniques:</strong> Negative prompts, style modifiers, quality enhancers</li>
+                <li><strong>Use Cases:</strong> Marketing materials, product mockups, social media content</li>
+            </ul>
+
+            <h3 style="margin-top: 25px;">Manfaat Instan:</h3>
+            <ul>
+                <li>🎨 Tidak perlu designer profesional lagi</li>
+                <li>⚡ Dari konsep ke visual dalam hitungan detik</li>
+                <li>💰 Hemat budget design hingga 90%</li>
+                <li>🔄 Iterasi dan revisi unlimited</li>
+            </ul>
+
+            <div class="modal-actions">
+                <a href="Presentasi2.html" class="btn-primary">Mulai Pembelajaran</a>
+                <button class="btn-secondary" onclick="closeModal('module2')">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="module3" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('module3')">&times;</span>
+            <h2>🎬 Video & Audio Generation</h2>
+            <p><strong>Durasi:</strong> 30 menit | <strong>Level:</strong> Menengah</p>
+            
+            <h3 style="margin-top: 25px;">Apa yang akan Anda pelajari:</h3>
+            <ul>
+                <li><strong>Video AI:</strong> Google VEO 3, Runway ML, Pika Labs untuk video generation</li>
+                <li><strong>Audio AI:</strong> Minimax dan ElevenLabs untuk voice dan music generation</li>
+                <li><strong>Video Prompting:</strong> Formula CINEMA untuk video berkualitas tinggi</li>
+                <li><strong>Audio Prompting:</strong> Teknik SOUND untuk audio natural dan profesional</li>
+                <li><strong>Consistent Characters:</strong> Membuat karakter yang konsisten di berbagai scene</li>
+            </ul>
+
+            <h3 style="margin-top: 25px;">Manfaat Instan:</h3>
+            <ul>
+                <li>🎬 Produksi video tanpa kamera dan studio</li>
+                <li>🎙️ Voice over profesional tanpa talent</li>
+                <li>💰 Zero production cost untuk konten multimedia</li>
+                <li>⚡ Dari script ke video dalam menit</li>
+            </ul>
+
+            <div class="modal-actions">
+                <a href="Presentasi3.html" class="btn-primary">Mulai Pembelajaran</a>
+                <button class="btn-secondary" onclick="closeModal('module3')">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="module4" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('module4')">&times;</span>
+            <h2>💻 Code Generation</h2>
+            <p><strong>Durasi:</strong> 30 menit | <strong>Level:</strong> Pemula-Advanced</p>
+            
+            <h3 style="margin-top: 25px;">Apa yang akan Anda pelajari:</h3>
+            <ul>
+                <li><strong>Vibes Coding:</strong> Paradigma baru programming dengan AI assistance</li>
+                <li><strong>AI Coding Tools:</strong> GitHub Copilot, Cursor, Claude 3.5, Replit Ghostwriter</li>
+                <li><strong>Code Prompting:</strong> Formula SPECIFY untuk generate code berkualitas</li>
+                <li><strong>Best Practices:</strong> Clean code, security, performance optimization</li>
+                <li><strong>Real Projects:</strong> Dari web app hingga automation scripts</li>
+            </ul>
+
+            <h3 style="margin-top: 25px;">Manfaat Instan:</h3>
+            <ul>
+                <li>💻 Coding 10x lebih cepat dengan AI</li>
+                <li>🎓 Pemula bisa membuat aplikasi advanced</li>
+                <li>🔧 Code lebih clean dan maintainable</li>
+                <li>⏰ Time to market drastis lebih cepat</li>
+            </ul>
+
+            <div class="modal-actions">
+                <a href="Presentasi4.html" class="btn-primary">Mulai Pembelajaran</a>
+                <button class="btn-secondary" onclick="closeModal('module4')">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal(this.id);
+                }
+            });
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    closeModal(modal.id);
+                });
+            }
+        });
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.module-card, .additional-resources').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

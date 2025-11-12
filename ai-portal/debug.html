@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug AI Tools Data</title>
+</head>
+<body>
+    <h1>Debug AI Tools Data</h1>
+    <div id="debug-info"></div>
+    
+    <script src="data/ai-tools.js"></script>
+    <script>
+        const debugDiv = document.getElementById('debug-info');
+        
+        if (typeof aiToolsData !== 'undefined') {
+            debugDiv.innerHTML = `
+                <h2>✅ aiToolsData loaded successfully!</h2>
+                <p><strong>Total tools:</strong> ${aiToolsData.length}</p>
+                <p><strong>Categories found:</strong></p>
+                <ul>
+                    ${[...new Set(aiToolsData.map(tool => tool.category))].map(cat => 
+                        `<li>${cat} (${aiToolsData.filter(tool => tool.category === cat).length} tools)</li>`
+                    ).join('')}
+                </ul>
+                <h3>First 3 tools:</h3>
+                <pre>${JSON.stringify(aiToolsData.slice(0, 3), null, 2)}</pre>
+            `;
+        } else {
+            debugDiv.innerHTML = '<h2>❌ aiToolsData not loaded!</h2>';
+        }
+    </script>
+</body>
+</html>

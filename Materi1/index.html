@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & LLM Fundamentals - Presentasi Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'bounce-in': 'bounceIn 0.8s ease-out'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-white font-bold text-xl">AI & LLM Fundamentals</div>
+            <div class="flex items-center space-x-4">
+                <span id="slideCounter" class="text-white/70 text-sm">1 / 12</span>
+                <div class="flex space-x-2">
+                    <button id="prevBtn" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-all duration-300">
+                        ← Prev
+                    </button>
+                    <button id="nextBtn" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-all duration-300">
+                        Next →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Slide Container -->
+    <div class="pt-20 min-h-screen flex items-center justify-center">
+        <div class="max-w-6xl mx-auto px-6">
+            
+            <!-- Slide 1: Title Slide -->
+            <div class="slide active" id="slide1">
+                <div class="text-center space-y-8 animate-fade-in">
+                    <div class="inline-block p-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl mb-6">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-6xl font-bold text-white mb-6 leading-tight">
+                        AI & LLM <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400">Fundamentals</span>
+                    </h1>
+                    <p class="text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                        Revolusi Text Generation dengan Artificial Intelligence
+                    </p>
+                    <div class="flex justify-center space-x-6 mt-12">
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 text-center">
+                            <div class="text-3xl font-bold text-purple-400">30</div>
+                            <div class="text-gray-300">Menit</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 text-center">
+                            <div class="text-3xl font-bold text-blue-400">10+</div>
+                            <div class="text-gray-300">AI Tools</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 text-center">
+                            <div class="text-3xl font-bold text-green-400">∞</div>
+                            <div class="text-gray-300">Possibilities</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: What is AI & LLM -->
+            <div class="slide" id="slide2">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <h2 class="text-5xl font-bold text-white mb-8">Apa itu AI & LLM?</h2>
+                        <div class="space-y-4">
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+                                <h3 class="text-xl font-semibold text-purple-400 mb-3">🤖 Artificial Intelligence</h3>
+                                <p class="text-gray-300">Teknologi yang memungkinkan mesin untuk berpikir dan belajar seperti manusia</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+                                <h3 class="text-xl font-semibold text-blue-400 mb-3">🧠 Large Language Model</h3>
+                                <p class="text-gray-300">Model AI yang dilatih dengan miliaran teks untuk memahami dan menghasilkan bahasa</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+                                <h3 class="text-xl font-semibold text-green-400 mb-3">✨ Text Generation</h3>
+                                <p class="text-gray-300">Kemampuan AI untuk menulis, menerjemahkan, dan berkomunikasi dalam bahasa manusia</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <div class="relative">
+                            <div class="w-80 h-80 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full opacity-20 animate-pulse"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="text-6xl mb-4">🚀</div>
+                                    <div class="text-white font-semibold text-xl">AI Revolution</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Benefits -->
+            <div class="slide" id="slide3">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-6">Manfaat Text Generation AI</h2>
+                    <p class="text-xl text-gray-300">Transformasi cara kita bekerja dengan teks</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gradient-to-br from-purple-600/20 to-purple-800/20 backdrop-blur-lg rounded-2xl p-8 border border-purple-500/30 hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl mb-4">⚡</div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Produktivitas 10x</h3>
+                        <p class="text-gray-300">Tulis konten dalam hitungan detik, bukan jam</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-600/20 to-blue-800/20 backdrop-blur-lg rounded-2xl p-8 border border-blue-500/30 hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl mb-4">🎯</div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Kualitas Konsisten</h3>
+                        <p class="text-gray-300">Hasil berkualitas tinggi setiap saat</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-600/20 to-green-800/20 backdrop-blur-lg rounded-2xl p-8 border border-green-500/30 hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl mb-4">💡</div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Kreativitas Unlimited</h3>
+                        <p class="text-gray-300">Ide dan perspektif baru tanpa batas</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-600/20 to-yellow-800/20 backdrop-blur-lg rounded-2xl p-8 border border-yellow-500/30 hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl mb-4">🌍</div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Multibahasa</h3>
+                        <p class="text-gray-300">Komunikasi global tanpa hambatan bahasa</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-red-600/20 to-red-800/20 backdrop-blur-lg rounded-2xl p-8 border border-red-500/30 hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl mb-4">💰</div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Cost Effective</h3>
+                        <p class="text-gray-300">Hemat biaya copywriter dan content creator</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-indigo-600/20 to-indigo-800/20 backdrop-blur-lg rounded-2xl p-8 border border-indigo-500/30 hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl mb-4">🔄</div>
+                        <h3 class="text-xl font-semibold text-white mb-3">24/7 Available</h3>
+                        <p class="text-gray-300">Asisten AI yang tidak pernah lelah</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Popular AI Tools -->
+            <div class="slide" id="slide4">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-6">AI Tools Populer (Gratis)</h2>
+                    <p class="text-xl text-gray-300">Platform terbaik untuk memulai journey AI Anda</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">GPT</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">ChatGPT</h3>
+                                <p class="text-gray-400">OpenAI • Nov 2022</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Free Tier:</span>
+                                <span class="text-green-400">GPT-3.5 Unlimited</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Strengths:</span>
+                                <span class="text-white">Conversational, Coding</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Limitations:</span>
+                                <span class="text-red-400">Knowledge cutoff</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">C</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Claude</h3>
+                                <p class="text-gray-400">Anthropic • Mar 2023</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Free Tier:</span>
+                                <span class="text-green-400">Claude 3 Haiku</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Strengths:</span>
+                                <span class="text-white">Analysis, Writing</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Limitations:</span>
+                                <span class="text-red-400">Usage limits</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">G</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Gemini</h3>
+                                <p class="text-gray-400">Google • Dec 2023</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Free Tier:</span>
+                                <span class="text-green-400">Gemini Pro</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Strengths:</span>
+                                <span class="text-white">Multimodal, Real-time</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Limitations:</span>
+                                <span class="text-red-400">Regional restrictions</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">P</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Perplexity</h3>
+                                <p class="text-gray-400">Perplexity AI • Aug 2022</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Free Tier:</span>
+                                <span class="text-green-400">5 Pro searches/day</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Strengths:</span>
+                                <span class="text-white">Research, Citations</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Limitations:</span>
+                                <span class="text-red-400">Search limits</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Performance Graph -->
+            <div class="slide" id="slide5">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-6">Perbandingan Performa Model</h2>
+                    <p class="text-xl text-gray-300">Benchmark berdasarkan berbagai kriteria</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20">
+                    <canvas id="performanceChart" width="800" height="400" class="w-full"></canvas>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                    <div class="text-center">
+                        <div class="w-4 h-4 bg-blue-500 rounded-full mx-auto mb-2"></div>
+                        <span class="text-white text-sm">GPT-4</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-4 h-4 bg-purple-500 rounded-full mx-auto mb-2"></div>
+                        <span class="text-white text-sm">Claude 3</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-4 h-4 bg-green-500 rounded-full mx-auto mb-2"></div>
+                        <span class="text-white text-sm">Gemini Pro</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-4 h-4 bg-orange-500 rounded-full mx-auto mb-2"></div>
+                        <span class="text-white text-sm">GPT-3.5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: CLEAR Prompting Framework -->
+            <div class="slide" id="slide6">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-6">Framework CLEAR Prompting</h2>
+                    <p class="text-xl text-gray-300">Struktur prompt yang efektif untuk hasil optimal</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-blue-600/20 to-blue-800/20 backdrop-blur-lg rounded-xl p-6 border border-blue-500/30">
+                            <h3 class="text-2xl font-bold text-blue-400 mb-3">C - Context</h3>
+                            <p class="text-gray-300">Berikan konteks dan latar belakang yang jelas</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-purple-600/20 to-purple-800/20 backdrop-blur-lg rounded-xl p-6 border border-purple-500/30">
+                            <h3 class="text-2xl font-bold text-purple-400 mb-3">L - Length</h3>
+                            <p class="text-gray-300">Tentukan panjang output yang diinginkan</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-600/20 to-green-800/20 backdrop-blur-lg rounded-xl p-6 border border-green-500/30">
+                            <h3 class="text-2xl font-bold text-green-400 mb-3">E - Examples</h3>
+                            <p class="text-gray-300">Sertakan contoh untuk panduan format</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-yellow-600/20 to-yellow-800/20 backdrop-blur-lg rounded-xl p-6 border border-yellow-500/30">
+                            <h3 class="text-2xl font-bold text-yellow-400 mb-3">A - Audience</h3>
+                            <p class="text-gray-300">Definisikan target audiens dengan spesifik</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-red-600/20 to-red-800/20 backdrop-blur-lg rounded-xl p-6 border border-red-500/30">
+                            <h3 class="text-2xl font-bold text-red-400 mb-3">R - Role</h3>
+                            <p class="text-gray-300">Tetapkan peran AI sebagai expert tertentu</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20">
+                        <h4 class="text-xl font-bold text-white mb-4">Contoh Prompt CLEAR:</h4>
+                        <div class="bg-black/30 rounded-lg p-4 text-sm text-gray-300 font-mono">
+                            <div class="text-blue-400">Context:</div>
+                            <div class="mb-2">"Saya pemilik toko online fashion..."</div>
+                            
+                            <div class="text-purple-400">Length:</div>
+                            <div class="mb-2">"Tulis caption Instagram 150-200 kata..."</div>
+                            
+                            <div class="text-green-400">Examples:</div>
+                            <div class="mb-2">"Seperti: 'Koleksi terbaru kami...'"</div>
+                            
+                            <div class="text-yellow-400">Audience:</div>
+                            <div class="mb-2">"Target: wanita 20-35 tahun..."</div>
+                            
+                            <div class="text-red-400">Role:</div>
+                            <div>"Bertindak sebagai social media expert..."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Prompt Engineering Techniques -->
+            <div class="slide" id="slide7">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-6">Teknik Prompt Engineering</h2>
+                    <p class="text-xl text-gray-300">Advanced strategies untuk hasil maksimal</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+                            <h3 class="text-xl font-bold text-purple-400 mb-3">🎯 Iterative Prompting</h3>
+                            <p class="text-gray-300 mb-3">Perbaiki prompt secara bertahap</p>
+                            <div class="text-sm text-gray-400">
+                                Prompt 1 → Evaluasi → Prompt 2 → Hasil Optimal
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+                            <h3 class="text-xl font-bold text-blue-400 mb-3">🔗 Chain of Thought</h3>
+                            <p class="text-gray-300 mb-3">Minta AI menjelaskan proses berpikir</p>
+                            <div class="text-sm text-gray-400">
+                                "Jelaskan langkah demi langkah..."
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+                            <h3 class="text-xl font-bold text-green-400 mb-3">🎭 Role Playing</h3>
+                            <p class="text-gray-300 mb-3">Berikan peran spesifik pada AI</p>
+                            <div class="text-sm text-gray-400">
+                                "Bertindak sebagai marketing expert..."
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+                            <h3 class="text-xl font-bold text-yellow-400 mb-3">📝 Few-Shot Learning</h3>
+                            <p class="text-gray-300 mb-3">Berikan beberapa contoh input-output</p>
+                            <div class="text-sm text-gray-400">
+                                Input: X → Output: Y (2-3 examples)
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+                            <h3 class="text-xl font-bold text-red-400 mb-3">🚫 Negative Prompting</h3>
+                            <p class="text-gray-300 mb-3">Jelaskan apa yang TIDAK diinginkan</p>
+                            <div class="text-sm text-gray-400">
+                                "Jangan gunakan bahasa formal..."
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+                            <h3 class="text-xl font-bold text-indigo-400 mb-3">🎨 Output Formatting</h3>
+                            <p class="text-gray-300 mb-3">Tentukan format output yang spesifik</p>
+                            <div class="text-sm text-gray-400">
+                                "Format: JSON, Table, Bullet points..."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Use Cases -->
+            <div class="slide" id="slide8">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-6">Use Cases Praktis</h2>
+                    <p class="text-xl text-gray-300">Aplikasi AI dalam berbagai bidang</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-blue-600/20 to-blue-800/20 backdrop-blur-lg rounded-xl p-6 border border-blue-500/30">
+                        <div class="text-3xl mb-4">📝</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Content Creation</h3>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• Blog posts & articles</li>
+                            <li>• Social media captions</li>
+                            <li>• Product descriptions</li>
+                            <li>• Email marketing</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-600/20 to-purple-800/20 backdrop-blur-lg rounded-xl p-6 border border-purple-500/30">
+                        <div class="text-3xl mb-4">💼</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Business</h3>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• Proposal & reports</li>
+                            <li>• Meeting summaries</li>
+                            <li>• Business plans</li>
+                            <li>• Customer support</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-600/20 to-green-800/20 backdrop-blur-lg rounded-xl p-6 border border-green-500/30">
+                        <div class="text-3xl mb-4">🎓</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Education</h3>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• Lesson plans</li>
+                            <li>• Quiz generation</li>
+                            <li>• Research assistance</li>
+                            <li>• Essay writing</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-600/20 to-yellow-800/20 backdrop-blur-lg rounded-xl p-6 border border-yellow-500/30">
+                        <div class="text-3xl mb-4">🎨</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Creative</h3>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• Story writing</li>
+                            <li>• Poetry & lyrics</li>
+                            <li>• Script writing</li>
+                            <li>• Creative brainstorming</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-red-600/20 to-red-800/20 backdrop-blur-lg rounded-xl p-6 border border-red-500/30">
+                        <div class="text-3xl mb-4">💻</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Technical</h3>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• Code documentation</li>
+                            <li>• API documentation</li>
+                            <li>• Technical tutorials</li>
+                            <li>• Troubleshooting guides</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-indigo-600/20 to-indigo-800/20 backdrop-blur-lg rounded-xl p-6 border border-indigo-500/30">
+                        <div class="text-3xl mb-4">🌐</div>
+                        <h3 class="text-lg font-bold text-white mb-2">Translation</h3>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• Multi-language content</li>
+                            <li>• Localization</li>
+                            <li>• Cultural adaptation</li>
+                            <li>• Language learning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Best Practices -->
+            <div class="slide" id="slide9">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-6">Best Practices</h2>
+                    <p class="text-xl text-gray-300">Tips untuk memaksimalkan AI</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-bold text-green-400 mb-6">✅ DO's</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Be Specific</h4>
+                                    <p class="text-gray-300 text-sm">Semakin detail prompt, semakin baik hasil</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Iterate & Improve</h4>
+                                    <p class="text-gray-300 text-sm">Perbaiki prompt berdasarkan hasil</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Provide Context</h4>
+                                    <p class="text-gray-300 text-sm">Berikan latar belakang yang relevan</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Use Examples</h4>
+                                    <p class="text-gray-300 text-sm">Sertakan contoh untuk panduan format</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-bold text-red-400 mb-6">❌ DON'Ts</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">✗</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Vague Prompts</h4>
+                                    <p class="text-gray-300 text-sm">Hindari prompt yang terlalu umum</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">✗</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Blind Trust</h4>
+                                    <p class="text-gray-300 text-sm">Selalu review dan edit hasil AI</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">✗</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Ignore Limitations</h4>
+                                    <p class="text-gray-300 text-sm">Pahami batasan setiap AI tool</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mt-1">
+                                    <span class="text-white text-xs">✗</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Single Attempt</h4>
+                                    <p class="text-gray-300 text-sm">Jangan berhenti di hasil pertama</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Quick Wins -->
+            <div class="slide" id="slide10">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-6">Quick Wins</h2>
+                    <p class="text-xl text-gray-300">Manfaat instan yang bisa Anda dapatkan hari ini</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gradient-to-br from-green-600/20 to-green-800/20 backdrop-blur-lg rounded-2xl p-8 border border-green-500/30">
+                        <div class="text-4xl mb-4">⚡</div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Instant Productivity</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                                Email responses dalam 30 detik
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                                Social media content untuk seminggu
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                                Meeting summaries otomatis
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span>
+                                Product descriptions berkualitas
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-600/20 to-blue-800/20 backdrop-blur-lg rounded-2xl p-8 border border-blue-500/30">
+                        <div class="text-4xl mb-4">💰</div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Cost Savings</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span>
+                                Hemat biaya copywriter $500+/bulan
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span>
+                                Tidak perlu content creator
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span>
+                                Translator otomatis gratis
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span>
+                                Research assistant 24/7
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-600/20 to-purple-800/20 backdrop-blur-lg rounded-2xl p-8 border border-purple-500/30">
+                        <div class="text-4xl mb-4">🎯</div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Quality Improvement</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                                Konsistensi tone & style
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                                Grammar & spelling perfect
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                                SEO-optimized content
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                                Multiple language versions
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-600/20 to-yellow-800/20 backdrop-blur-lg rounded-2xl p-8 border border-yellow-500/30">
+                        <div class="text-4xl mb-4">🚀</div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Competitive Advantage</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                                Faster time-to-market
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                                Scale content production
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                                24/7 content availability
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                                Innovation & creativity boost
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Summary -->
+            <div class="slide" id="slide11">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-6">Ringkasan</h2>
+                    <p class="text-xl text-gray-300">Key takeaways dari AI & LLM Fundamentals</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-bold text-purple-400 mb-6">🎯 Yang Telah Dipelajari</h3>
+                        <div class="space-y-4">
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20">
+                                <h4 class="text-white font-semibold mb-2">AI & LLM Basics</h4>
+                                <p class="text-gray-300 text-sm">Pemahaman fundamental tentang teknologi AI</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20">
+                                <h4 class="text-white font-semibold mb-2">Popular AI Tools</h4>
+                                <p class="text-gray-300 text-sm">ChatGPT, Claude, Gemini, dan platform lainnya</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20">
+                                <h4 class="text-white font-semibold mb-2">CLEAR Framework</h4>
+                                <p class="text-gray-300 text-sm">Struktur prompting yang efektif</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20">
+                                <h4 class="text-white font-semibold mb-2">Best Practices</h4>
+                                <p class="text-gray-300 text-sm">Tips untuk hasil optimal</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-bold text-green-400 mb-6">🚀 Next Steps</h3>
+                        <div class="space-y-4">
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20">
+                                <h4 class="text-white font-semibold mb-2">Practice Daily</h4>
+                                <p class="text-gray-300 text-sm">Gunakan AI tools untuk tugas harian</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20">
+                                <h4 class="text-white font-semibold mb-2">Experiment</h4>
+                                <p class="text-gray-300 text-sm">Coba berbagai prompt dan teknik</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20">
+                                <h4 class="text-white font-semibold mb-2">Build Portfolio</h4>
+                                <p class="text-gray-300 text-sm">Kumpulkan hasil terbaik Anda</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20">
+                                <h4 class="text-white font-semibold mb-2">Stay Updated</h4>
+                                <p class="text-gray-300 text-sm">Ikuti perkembangan AI terbaru</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Worksheet -->
+            <div class="slide" id="slide12">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-bold text-white mb-6">🎯 Worksheet Praktik</h2>
+                    <p class="text-xl text-gray-300">Saatnya mempraktikkan ilmu yang telah dipelajari!</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600/20 to-blue-600/20 backdrop-blur-lg rounded-2xl p-8 border border-purple-500/30">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-bold text-purple-400 mb-4">📋 Latihan Praktik</h3>
+                            <div class="space-y-4">
+                                <div class="bg-white/10 rounded-xl p-4">
+                                    <h4 class="text-white font-semibold mb-2">1. Platform Exploration</h4>
+                                    <p class="text-gray-300 text-sm">Daftar dan coba 3 AI tools berbeda</p>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-4">
+                                    <h4 class="text-white font-semibold mb-2">2. Prompt Engineering</h4>
+                                    <p class="text-gray-300 text-sm">Buat prompt menggunakan framework CLEAR</p>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-4">
+                                    <h4 class="text-white font-semibold mb-2">3. Business Application</h4>
+                                    <p class="text-gray-300 text-sm">Buat konten untuk bisnis Anda</p>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-4">
+                                    <h4 class="text-white font-semibold mb-2">4. Creative Challenge</h4>
+                                    <p class="text-gray-300 text-sm">Proyek kreatif multi-platform</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-bold text-blue-400 mb-4">🎯 Target Hasil</h3>
+                            <div class="space-y-4">
+                                <div class="bg-white/10 rounded-xl p-4">
+                                    <h4 class="text-white font-semibold mb-2">✅ Platform Mastery</h4>
+                                    <p class="text-gray-300 text-sm">Menguasai minimal 3 AI tools</p>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-4">
+                                    <h4 class="text-white font-semibold mb-2">✅ Prompt Skills</h4>
+                                    <p class="text-gray-300 text-sm">Bisa membuat prompt efektif</p>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-4">
+                                    <h4 class="text-white font-semibold mb-2">✅ Content Portfolio</h4>
+                                    <p class="text-gray-300 text-sm">Koleksi konten berkualitas</p>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-4">
+                                    <h4 class="text-white font-semibold mb-2">✅ Productivity Boost</h4>
+                                    <p class="text-gray-300 text-sm">Peningkatan efisiensi kerja</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-8">
+                        <a href="../Worksheets/01_AI_LLM_Fundamentals_Worksheet.md" target="_blank" class="inline-block px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold rounded-xl hover:from-purple-700 hover:to-blue-700 transition-all duration-300 transform hover:scale-105">
+                            🚀 Mulai Worksheet Sekarang!
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="fixed bottom-0 left-0 right-0 h-1 bg-black/20">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-purple-600 to-blue-600 transition-all duration-300" style="width: 8.33%"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
